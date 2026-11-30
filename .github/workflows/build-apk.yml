@@ -1,0 +1,65 @@
+name: Build APK POS Laundry & Kafe
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Add Android platform
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Apply Custom Laundry & Cafe Icon and App Name
+        run: |
+          for dir in android/app/src/main/res/mipmap-*; do
+            [ -d "$dir" ] || continue
+            cp resources/icon.png "$dir/ic_launcher.png"
+            cp resources/icon.png "$dir/ic_launcher_round.png"
+            cp resources/icon.png "$dir/ic_launcher_foreground.png"
+          done
+          python3 -c '
+          import re
+          path = "android/app/src/main/res/values/strings.xml"
+          with open(path, "r", encoding="utf-8") as f:
+              xml = f.read()
+          xml = re.sub(r"<string name=\"app_name\">.*?</string>", "<string name=\"app_name\">POS Laundry &amp; Kafe</string>", xml)
+          xml = re.sub(r"<string name=\"title_activity_main\">.*?</string>", "<string name=\"title_activity_main\">POS Laundry &amp; Kafe</string>", xml)
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(xml)
+          '
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew clean assembleDebug
+          cd ..
+          cp android/app/build/outputs/apk/debug/app-debug.apk POS-Laundry-Kafe.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: POS-Laundry-Kafe-APK
+          path: POS-Laundry-Kafe.apk
