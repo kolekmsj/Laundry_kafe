@@ -1,0 +1,6 @@
+{
+  "appId": "com.pos.laundrykafe",
+  "appName": "POS Laundry & Kafe",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

@@ -1,0 +1,16 @@
+{
+  "name": "pos-laundry-kafe",
+  "version": "1.0.0",
+  "description": "POS Laundry dan Kafe Offline dengan Nota Web Lokal, QRIS & Thermal Print",
+  "main": "www/index.html",
+  "scripts": {
+    "build": "echo 'Static web ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0"
+  }
+}
