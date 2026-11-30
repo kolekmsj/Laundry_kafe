@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>POS Laundry & Kafe</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --cafe: #d97706;
+      --cafe-dark: #b45309;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #0284c7);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8 50%, #f59e0b 50%);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #0f172a;
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; line-height: 1.2; }
+    .brand p { font-size: 11px; opacity: 0.85; }
+    .btn-icon {
+      background: rgba(255,255,255,0.16); border: none; color: #fff;
+      padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+
+    .tabs {
+      display: flex; background: #fff; border-bottom: 1px solid var(--border);
+      position: sticky; top: 66px; z-index: 40;
+    }
+    .tab {
+      flex: 1; text-align: center; padding: 12px 6px; font-size: 13px; font-weight: 600;
+      color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer;
+    }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .container { padding: 14px; max-width: 720px; margin: 0 auto; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .mode-switch { display: flex; gap: 8px; margin-bottom: 12px; }
+    .mode-btn {
+      flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--border);
+      background: #fff; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.15s;
+    }
+    .mode-btn.laundry.active { border-color: var(--primary); background: #e0f2fe; color: var(--primary-dark); }
+    .mode-btn.cafe.active { border-color: var(--cafe); background: #fef3c7; color: var(--cafe-dark); }
+
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; background: #fff; margin-bottom: 10px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .item-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; cursor: pointer; position: relative; transition: transform 0.1s;
+    }
+    .item-card:active { transform: scale(0.98); }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
+      border-radius: 99px; margin-bottom: 6px;
+    }
+    .badge.laundry { background: #e0f2fe; color: #0369a1; }
+    .badge.cafe { background: #fef3c7; color: #b45309; }
+    .item-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .item-price { font-size: 13px; color: var(--primary-dark); font-weight: 700; }
+    .item-card.cafe-item .item-price { color: var(--cafe-dark); }
+
+    .card {
+      background: #fff; border-radius: 12px; padding: 14px;
+      border: 1px solid var(--border); margin-top: 14px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .cart-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px dashed var(--border); gap: 8px;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 700; cursor: pointer;
+    }
+    .qty-input { width: 54px; text-align: center; padding: 4px; margin: 0; font-weight: 700; }
+
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-cafe { background: var(--cafe); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    #notaScreen {
+      display: none; position: fixed; inset: 0; background: #0f172a;
+      z-index: 200; overflow-y: auto; padding: 16px;
+    }
+    #notaScreen.active { display: block; }
+    .nota-wrapper {
+      max-width: 440px; margin: 0 auto; background: #fff; border-radius: 16px;
+      padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .nota-header { text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 12px; margin-bottom: 12px; }
+    .nota-header h2 { font-size: 19px; font-weight: 800; }
+    .nota-header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .nota-meta { font-size: 12px; margin-bottom: 12px; line-height: 1.6; background: #f8fafc; padding: 10px; border-radius: 8px; }
+    .nota-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
+    .nota-table td { padding: 6px 0; border-bottom: 1px dashed #e2e8f0; }
+    .nota-total {
+      display: flex; justify-content: space-between; font-size: 18px; font-weight: 800;
+      padding: 10px 0; border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+    }
+    .qris-box {
+      text-align: center; margin: 14px 0; padding: 12px; border: 2px dashed var(--primary);
+      border-radius: 12px; background: #f0f9ff;
+    }
+    .qris-box img { max-width: 210px; max-height: 210px; border-radius: 8px; margin: 8px auto; display: block; }
+    .nota-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+    .order-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; margin-bottom: 10px;
+    }
+    .status-pill {
+      padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    }
+    .st-proses { background: #fef3c7; color: #b45309; }
+    .st-selesai { background: #dcfce7; color: #15803d; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #notaPrintable, #notaPrintable * { visibility: visible; }
+      #notaPrintable {
+        position: absolute; left: 0; top: 0; width: 58mm;
+        padding: 2mm; font-family: monospace; font-size: 11px; color: #000;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon" id="headerLogo">LK</div>
+      <div>
+        <h1 id="headerTitle">Laundry & Kafe</h1>
+        <p id="headerSubtitle">Kasir Terpadu & Nota Digital</p>
+      </div>
+    </div>
+    <button class="btn-icon" onclick="switchTab('settings')">⚙️ Setting</button>
+  </header>
+
+  <nav class="tabs">
+    <div class="tab active" data-tab="kasir" onclick="switchTab('kasir')">🧾 Kasir</div>
+    <div class="tab" data-tab="antrian" onclick="switchTab('antrian')">🧺 Order & Nota</div>
+    <div class="tab" data-tab="produk" onclick="switchTab('produk')">📦 Layanan/Menu</div>
+    <div class="tab" data-tab="settings" onclick="switchTab('settings')">⚙️ Pengaturan</div>
+  </nav>
+
+  <main class="container">
+    <section id="tab-kasir" class="section active">
+      <div class="mode-switch">
+        <button class="mode-btn laundry active" id="btnFilterAll" onclick="setFilter('ALL')">Semua</button>
+        <button class="mode-btn laundry" id="btnFilterLaundry" onclick="setFilter('LAUNDRY')">🧺 Laundry</button>
+        <button class="mode-btn cafe" id="btnFilterCafe" onclick="setFilter('CAFE')">☕ Kafe</button>
+      </div>
+
+      <input type="text" id="searchItem" placeholder="Cari layanan laundry atau menu kafe..." oninput="renderCatalog()" />
+      <div class="grid" id="catalogGrid"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Keranjang Transaksi</span>
+          <span style="color:var(--danger);font-size:12px;cursor:pointer;" onclick="clearCart()">Kosongkan</span>
+        </div>
+        <div id="cartList"><p style="color:var(--muted);font-size:13px;">Belum ada item dipilih.</p></div>
+
+        <div style="margin-top:12px;">
+          <input type="text" id="custName" placeholder="Nama Pelanggan / Nomor Meja Kafe" />
+          <input type="tel" id="custPhone" placeholder="No. WhatsApp Pelanggan (opsional, mis: 62812...)" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <select id="payMethod">
+              <option value="TUNAI">💵 Tunai</option>
+              <option value="QRIS">📱 QRIS</option>
+              <option value="TRANSFER">🏦 Transfer</option>
+            </select>
+            <select id="laundryEst">
+              <option value="Langsung / Kafe">⚡ Langsung / Kafe</option>
+              <option value="Reguler (2 Hari)">🧺 Reguler (2 Hari)</option>
+              <option value="Kilat (1 Hari)">🚀 Kilat (1 Hari)</option>
+              <option value="Express (6 Jam)">⏱️ Express (6 Jam)</option>
+            </select>
+          </div>
+          <input type="number" id="cashPaid" placeholder="Nominal Uang Diterima (Kosongkan jika pas / QRIS)" />
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:17px; margin:10px 0;">
+          <span>Total Tagihan</span>
+          <span id="cartTotal">Rp 0</span>
+        </div>
+
+        <button class="btn btn-primary" onclick="processCheckout()">💳 Bayar & Buka Web Nota Lokal</button>
+      </div>
+    </section>
+
+    <section id="tab-antrian" class="section">
+      <div class="card" style="margin-top:0; margin-bottom:12px;">
+        <div class="card-title">Ringkasan Omzet Hari Ini</div>
+        <div style="display:flex; justify-content:space-between; font-size:14px;">
+          <span>Total Transaksi: <strong id="statCount">0</strong></span>
+          <span>Omzet: <strong id="statRevenue" style="color:var(--success);">Rp 0</strong></span>
+        </div>
+      </div>
+      <div id="orderHistoryList"></div>
+    </section>
+
+    <section id="tab-produk" class="section">
+      <div class="card" style="margin-top:0;">
+        <div class="card-title">Tambah Layanan Laundry / Menu Kafe</div>
+        <select id="newCat">
+          <option value="LAUNDRY">🧺 Laundry</option>
+          <option value="CAFE">☕ Kafe</option>
+        </select>
+        <input type="text" id="newName" placeholder="Nama Layanan / Menu (mis: Cuci Komplit / Kopi Susu)" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <input type="number" id="newPrice" placeholder="Harga (Rp)" />
+          <select id="newUnit">
+            <option value="Kg">Per Kg</option>
+            <option value="Pcs">Per Pcs</option>
+            <option value="Cup">Per Cup</option>
+            <option value="Porsi">Per Porsi</option>
+            <option value="Meter">Per Meter</option>
+          </select>
+        </div>
+        <button class="btn btn-success" onclick="addProduct()">+ Simpan ke Daftar</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Daftar Layanan & Menu Aktif</div>
+        <div id="manageProductList"></div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="section">
+      <div class="card" style="margin-top:0;">
+        <div class="card-title">Pengaturan Identitas & Judul Aplikasi</div>
+        <label style="font-size:12px;font-weight:700;">Judul Utama Aplikasi / Nama Toko</label>
+        <input type="text" id="setTitle" placeholder="Contoh: Wash & Brew Laundry Kafe" />
+
+        <label style="font-size:12px;font-weight:700;">Sub-Judul / Tagline</label>
+        <input type="text" id="setSubtitle" placeholder="Contoh: Cuci Bersih Wangi & Kopi Nikmat" />
+
+        <label style="font-size:12px;font-weight:700;">Alamat Toko (Tampil di Nota)</label>
+        <input type="text" id="setAddress" placeholder="Jl. Contoh No. 12, Surabaya" />
+
+        <label style="font-size:12px;font-weight:700;">No. Telepon / WA Toko</label>
+        <input type="text" id="setPhone" placeholder="0812-3456-7890" />
+
+        <label style="font-size:12px;font-weight:700;">Catatan Footer Nota</label>
+        <input type="text" id="setFooter" placeholder="Terima kasih! Barang laundry >30 hari di luar tanggung jawab kami." />
+
+        <label style="font-size:12px;font-weight:700;display:block;margin-top:8px;">Upload Gambar QRIS Pembayaran</label>
+        <input type="file" id="setQrisFile" accept="image/*" onchange="handleQrisUpload(event)" />
+        <div id="qrisPreviewBox" style="text-align:center;margin-bottom:10px;"></div>
+
+        <button class="btn btn-primary" onclick="saveSettings()">💾 Simpan Pengaturan</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="notaScreen">
+    <div class="nota-wrapper" id="notaPrintable">
+      <div class="nota-header">
+        <h2 id="notaStoreName">Laundry & Kafe</h2>
+        <p id="notaStoreAddr">Alamat Toko</p>
+        <p id="notaStorePhone">Telp: -</p>
+      </div>
+
+      <div class="nota-meta" id="notaMeta"></div>
+
+      <table class="nota-table" id="notaItemsTable"></table>
+
+      <div class="nota-total">
+        <span>TOTAL</span>
+        <span id="notaGrandTotal">Rp 0</span>
+      </div>
+      <div style="font-size:12px; display:flex; justify-content:space-between; margin-top:6px;" id="notaPayDetail"></div>
+
+      <div class="qris-box" id="notaQrisSection" style="display:none;">
+        <div style="font-weight:800; font-size:14px; color:#0369a1;">SCAN QRIS UNTUK MEMBAYAR</div>
+        <img id="notaQrisImg" src="" alt="QRIS Toko" />
+        <div style="font-size:11px; color:#475569;">Tunjukkan bukti pembayaran kepada kasir</div>
+      </div>
+
+      <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:12px;" id="notaFooterText"></p>
+
+      <div class="nota-actions no-print">
+        <button class="btn btn-primary" onclick="printThermal()">🖨️ Print Thermal</button>
+        <button class="btn btn-cafe" onclick="toggleQrisOnNota()">📱 Tampil/Tutup QRIS</button>
+        <button class="btn btn-success" onclick="sendNotaWA()">💬 Kirim WA</button>
+        <button class="btn btn-outline" onclick="closeNotaScreen()">⬅️ Kembali Kasir</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultSettings = {
+      title: "Wash & Brew POS",
+      subtitle: "Laundry Kiloan & Kafe Santai",
+      address: "Jl. Merdeka No. 10",
+      phone: "0812-0000-0000",
+      footer: "Terima kasih atas kunjungan Anda!",
+      qrisImage: ""
+    };
+
+    const defaultProducts = [
+      { id: 1, cat: "LAUNDRY", name: "Cuci Komplit Reguler", price: 7000, unit: "Kg" },
+      { id: 2, cat: "LAUNDRY", name: "Cuci Komplit Kilat", price: 12000, unit: "Kg" },
+      { id: 3, cat: "LAUNDRY", name: "Setrika Saja", price: 5000, unit: "Kg" },
+      { id: 4, cat: "LAUNDRY", name: "Cuci Bedcover Besar", price: 25000, unit: "Pcs" },
+      { id: 5, cat: "CAFE", name: "Es Kopi Susu Gula Aren", price: 15000, unit: "Cup" },
+      { id: 6, cat: "CAFE", name: "Americano Iced / Hot", price: 12000, unit: "Cup" },
+      { id: 7, cat: "CAFE", name: "Kentang Goreng", price: 13000, unit: "Porsi" },
+      { id: 8, cat: "CAFE", name: "Nasi Goreng Spesial", price: 20000, unit: "Porsi" }
+    ];
+
+    let settings = JSON.parse(localStorage.getItem("lk_settings")) || defaultSettings;
+    let products = JSON.parse(localStorage.getItem("lk_products")) || defaultProducts;
+    let orders = JSON.parse(localStorage.getItem("lk_orders")) || [];
+    let cart = [];
+    let currentFilter = "ALL";
+    let activeNota = null;
+
+    function formatRp(num) {
+      return "Rp " + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function applySettings() {
+      document.title = settings.title;
+      document.getElementById("headerTitle").innerText = settings.title;
+      document.getElementById("headerSubtitle").innerText = settings.subtitle;
+      const initials = settings.title.split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase() || "LK";
+      document.getElementById("headerLogo").innerText = initials;
+
+      document.getElementById("setTitle").value = settings.title;
+      document.getElementById("setSubtitle").value = settings.subtitle;
+      document.getElementById("setAddress").value = settings.address;
+      document.getElementById("setPhone").value = settings.phone;
+      document.getElementById("setFooter").value = settings.footer;
+
+      if (settings.qrisImage) {
+        document.getElementById("qrisPreviewBox").innerHTML = `<img src="${settings.qrisImage}" style="max-width:160px;border-radius:8px;border:1px solid #cbd5e1;" />`;
+      }
+    }
+
+    function handleQrisUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        settings.qrisImage = ev.target.result;
+        document.getElementById("qrisPreviewBox").innerHTML = `<img src="${settings.qrisImage}" style="max-width:160px;border-radius:8px;" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveSettings() {
+      settings.title = document.getElementById("setTitle").value.trim() || "POS Laundry & Kafe";
+      settings.subtitle = document.getElementById("setSubtitle").value.trim();
+      settings.address = document.getElementById("setAddress").value.trim();
+      settings.phone = document.getElementById("setPhone").value.trim();
+      settings.footer = document.getElementById("setFooter").value.trim();
+      localStorage.setItem("lk_settings", JSON.stringify(settings));
+      applySettings();
+      alert("Pengaturan aplikasi & QRIS berhasil disimpan!");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add("active");
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      if (tabName === "antrian") renderOrders();
+      if (tabName === "produk") renderManageProducts();
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      document.getElementById("btnFilterAll").classList.toggle("active", cat === "ALL");
+      document.getElementById("btnFilterLaundry").classList.toggle("active", cat === "LAUNDRY");
+      document.getElementById("btnFilterCafe").classList.toggle("active", cat === "CAFE");
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchItem").value.toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = currentFilter === "ALL" || p.cat === currentFilter;
+        const matchQ = p.name.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("catalogGrid").innerHTML = filtered.map(p => `
+        <div class="item-card ${p.cat === 'CAFE' ? 'cafe-item' : ''}" onclick="addToCart(${p.id})">
+          <span class="badge ${p.cat === 'CAFE' ? 'cafe' : 'laundry'}">${p.cat === 'CAFE' ? '☕ Kafe' : '🧺 Laundry'}</span>
+          <div class="item-name">${p.name}</div>
+          <div class="item-price">${formatRp(p.price)} / ${p.unit}</div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty = Number((existing.qty + 1).toFixed(2));
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQty(id, val) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      const num = parseFloat(val);
+      if (isNaN(num) || num <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      } else {
+        item.qty = num;
+      }
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById("cartList");
+      if (cart.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada item dipilih.</p>`;
+        document.getElementById("cartTotal").innerText = "Rp 0";
+        return;
+      }
+      let total = 0;
+      listEl.innerHTML = cart.map(c => {
+        const sub = Math.round(c.price * c.qty);
+        total += sub;
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:700;font-size:13px;">${c.name}</div>
+              <div style="font-size:11px;color:var(--muted);">${formatRp(c.price)} / ${c.unit} • Sub: <strong>${formatRp(sub)}</strong></div>
+            </div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="updateQty(${c.id}, ${c.qty - (c.unit === 'Kg' ? 0.5 : 1)})">-</button>
+              <input class="qty-input" type="number" step="0.1" value="${c.qty}" onchange="updateQty(${c.id}, this.value)" />
+              <button class="qty-btn" onclick="updateQty(${c.id}, ${c.qty + (c.unit === 'Kg' ? 0.5 : 1)})">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotal").innerText = formatRp(total);
+    }
+
+    function processCheckout() {
+      if (cart.length === 0) return alert("Pilih layanan laundry atau menu kafe terlebih dahulu!");
+      const total = cart.reduce((sum, c) => sum + Math.round(c.price * c.qty), 0);
+      const payMethod = document.getElementById("payMethod").value;
+      const cashInput = parseInt(document.getElementById("cashPaid").value, 10);
+      const paid = (!isNaN(cashInput) && cashInput > 0) ? cashInput : total;
+      const change = Math.max(0, paid - total);
+
+      const hasLaundry = cart.some(c => c.cat === "LAUNDRY");
+      const order = {
+        id: "TRX-" + Date.now().toString().slice(-6),
+        date: new Date().toLocaleString("id-ID"),
+        customer: document.getElementById("custName").value.trim() || "Pelanggan Umum",
+        phone: document.getElementById("custPhone").value.trim(),
+        payMethod,
+        est: document.getElementById("laundryEst").value,
+        items: JSON.parse(JSON.stringify(cart)),
+        total,
+        paid,
+        change,
+        status: hasLaundry ? "PROSES" : "SELESAI"
+      };
+
+      orders.unshift(order);
+      localStorage.setItem("lk_orders", JSON.stringify(orders));
+
+      cart = [];
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      document.getElementById("cashPaid").value = "";
+      renderCart();
+
+      openNotaScreen(order);
+    }
+
+    function openNotaScreen(order) {
+      activeNota = order;
+      document.getElementById("notaStoreName").innerText = settings.title;
+      document.getElementById("notaStoreAddr").innerText = settings.address;
+      document.getElementById("notaStorePhone").innerText = "Telp/WA: " + settings.phone;
+      document.getElementById("notaFooterText").innerText = settings.footer;
+
+      document.getElementById("notaMeta").innerHTML = `
+        <strong>No. Nota:</strong> ${order.id}<br/>
+        <strong>Waktu:</strong> ${order.date}<br/>
+        <strong>Pelanggan/Meja:</strong> ${order.customer}<br/>
+        <strong>Estimasi/Tipe:</strong> ${order.est} | <strong>Bayar:</strong> ${order.payMethod}
+      `;
+
+      document.getElementById("notaItemsTable").innerHTML = order.items.map(i => `
+        <tr>
+          <td><strong>${i.name}</strong><br/><span style="font-size:11px;color:#64748b;">${i.qty} ${i.unit} x ${formatRp(i.price)}</span></td>
+          <td style="text-align:right;font-weight:700;">${formatRp(Math.round(i.qty * i.price))}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("notaGrandTotal").innerText = formatRp(order.total);
+      document.getElementById("notaPayDetail").innerHTML = `
+        <span>Dibayar: <strong>${formatRp(order.paid)}</strong></span>
+        <span>Kembali: <strong>${formatRp(order.change)}</strong></span>
+      `;
+
+      const qrisSec = document.getElementById("notaQrisSection");
+      const qrisImg = document.getElementById("notaQrisImg");
+      if (order.payMethod === "QRIS" && settings.qrisImage) {
+        qrisImg.src = settings.qrisImage;
+        qrisSec.style.display = "block";
+      } else {
+        qrisSec.style.display = "none";
+      }
+
+      document.getElementById("notaScreen").classList.add("active");
+    }
+
+    function toggleQrisOnNota() {
+      const qrisSec = document.getElementById("notaQrisSection");
+      if (!settings.qrisImage) {
+        alert("Gambar QRIS belum diunggah. Silakan upload di menu Pengaturan.");
+        return;
+      }
+      document.getElementById("notaQrisImg").src = settings.qrisImage;
+      qrisSec.style.display = qrisSec.style.display === "none" ? "block" : "none";
+    }
+
+    function closeNotaScreen() {
+      document.getElementById("notaScreen").classList.remove("active");
+    }
+
+    function printThermal() {
+      window.print();
+    }
+
+    function sendNotaWA() {
+      if (!activeNota) return;
+      const lines = activeNota.items.map(i => `- ${i.name} (${i.qty} ${i.unit}): ${formatRp(Math.round(i.qty * i.price))}`).join("\n");
+      const msg = `*NOTA DIGITAL - ${settings.title}*\nNo: ${activeNota.id}\nTanggal: ${activeNota.date}\nPelanggan: ${activeNota.customer}\nEstimasi: ${activeNota.est}\n\n*Rincian:*\n${lines}\n\n*TOTAL: ${formatRp(activeNota.total)}*\nMetode: ${activeNota.payMethod}\nStatus: ${activeNota.status}\n\n${settings.footer}`;
+      let phone = (activeNota.phone || "").replace(/[^0-9]/g, "");
+      if (phone.startsWith("0")) phone = "62" + phone.slice(1);
+      const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function renderOrders() {
+      let totalRev = 0;
+      orders.forEach(o => totalRev += o.total);
+      document.getElementById("statCount").innerText = orders.length;
+      document.getElementById("statRevenue").innerText = formatRp(totalRev);
+
+      document.getElementById("orderHistoryList").innerHTML = orders.length === 0
+        ? `<p style="color:var(--muted);text-align:center;">Belum ada riwayat transaksi.</p>`
+        : orders.map((o, idx) => `
+          <div class="order-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>${o.id} • ${o.customer}</strong>
+              <span class="status-pill ${o.status === 'SELESAI' ? 'st-selesai' : 'st-proses'}">${o.status}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">${o.date} • ${o.payMethod} • ${o.est}</div>
+            <div style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;">${formatRp(o.total)}</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline" style="padding:7px;font-size:12px;margin:0;" onclick="openNotaScreen(orders[${idx}])">🧾 Buka Nota / QRIS</button>
+              ${o.status !== 'SELESAI' ? `<button class="btn btn-success" style="padding:7px;font-size:12px;margin:0;" onclick="markDone(${idx})">✅ Tandai Selesai</button>` : ''}
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function markDone(idx) {
+      orders[idx].status = "SELESAI";
+      localStorage.setItem("lk_orders", JSON.stringify(orders));
+      renderOrders();
+    }
+
+    function addProduct() {
+      const cat = document.getElementById("newCat").value;
+      const name = document.getElementById("newName").value.trim();
+      const price = parseInt(document.getElementById("newPrice").value, 10);
+      const unit = document.getElementById("newUnit").value;
+      if (!name || isNaN(price)) return alert("Lengkapi nama dan harga!");
+      products.push({ id: Date.now(), cat, name, price, unit });
+      localStorage.setItem("lk_products", JSON.stringify(products));
+      document.getElementById("newName").value = "";
+      document.getElementById("newPrice").value = "";
+      renderCatalog();
+      renderManageProducts();
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem("lk_products", JSON.stringify(products));
+      renderCatalog();
+      renderManageProducts();
+    }
+
+    function renderManageProducts() {
+      document.getElementById("manageProductList").innerHTML = products.map(p => `
+        <div class="cart-row">
+          <div>
+            <span class="badge ${p.cat === 'CAFE' ? 'cafe' : 'laundry'}">${p.cat}</span>
+            <strong>${p.name}</strong>
+            <div style="font-size:12px;color:var(--muted);">${formatRp(p.price)} / ${p.unit}</div>
+          </div>
+          <button class="btn btn-danger" style="width:auto;padding:6px 10px;font-size:12px;margin:0;" onclick="deleteProduct(${p.id})">Hapus</button>
+        </div>
+      `).join("");
+    }
+
+    applySettings();
+    renderCatalog();
+  </script>
+</body>
+</html>
