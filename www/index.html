@@ -121,7 +121,6 @@
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
 
-    /* Bluetooth Scanner List */
     .bt-device-item {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px; border: 1px solid var(--border); border-radius: 8px;
@@ -190,8 +189,8 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn-icon" onclick="switchTab('settings')"><span class="bt-dot" id="btHeaderDot"></span>🖨️ BT</button>
-      <button class="btn-icon" onclick="switchTab('settings')">⚙️</button>
+      <button type="button" class="btn-icon" onclick="switchTab('settings')"><span class="bt-dot" id="btHeaderDot"></span>🖨️ BT</button>
+      <button type="button" class="btn-icon" onclick="switchTab('settings')">⚙️</button>
     </div>
   </header>
 
@@ -203,12 +202,11 @@
   </nav>
 
   <main class="container">
-    <!-- TAB 1: KASIR -->
     <section id="tab-kasir" class="section active">
       <div class="mode-switch">
-        <button class="mode-btn laundry active" id="btnFilterAll" onclick="setFilter('ALL')">Semua</button>
-        <button class="mode-btn laundry" id="btnFilterLaundry" onclick="setFilter('LAUNDRY')">🧺 Laundry</button>
-        <button class="mode-btn cafe" id="btnFilterCafe" onclick="setFilter('CAFE')">☕ Kafe</button>
+        <button type="button" class="mode-btn laundry active" id="btnFilterAll" onclick="setFilter('ALL')">Semua</button>
+        <button type="button" class="mode-btn laundry" id="btnFilterLaundry" onclick="setFilter('LAUNDRY')">🧺 Laundry</button>
+        <button type="button" class="mode-btn cafe" id="btnFilterCafe" onclick="setFilter('CAFE')">☕ Kafe</button>
       </div>
 
       <input type="text" id="searchItem" placeholder="Cari layanan laundry atau menu kafe..." oninput="renderCatalog()" />
@@ -245,11 +243,10 @@
           <span id="cartTotal">Rp 0</span>
         </div>
 
-        <button class="btn btn-primary" onclick="processCheckout()">💳 Bayar & Buka Web Nota Lokal</button>
+        <button type="button" class="btn btn-primary" onclick="processCheckout()">💳 Bayar & Buka Web Nota Lokal</button>
       </div>
     </section>
 
-    <!-- TAB 2: ANTRIAN & RIWAYAT NOTA -->
     <section id="tab-antrian" class="section">
       <div class="card" style="margin-top:0; margin-bottom:12px;">
         <div class="card-title">Ringkasan Omzet Hari Ini</div>
@@ -261,7 +258,6 @@
       <div id="orderHistoryList"></div>
     </section>
 
-    <!-- TAB 3: KELOLA LAYANAN & MENU -->
     <section id="tab-produk" class="section">
       <div class="card" style="margin-top:0;">
         <div class="card-title">Tambah Layanan Laundry / Menu Kafe</div>
@@ -280,7 +276,7 @@
             <option value="Meter">Per Meter</option>
           </select>
         </div>
-        <button class="btn btn-success" onclick="addProduct()">+ Simpan ke Daftar</button>
+        <button type="button" class="btn btn-success" onclick="addProduct()">+ Simpan ke Daftar</button>
       </div>
 
       <div class="card">
@@ -289,7 +285,6 @@
       </div>
     </section>
 
-    <!-- TAB 4: BLUETOOTH PRINTER & PENGATURAN -->
     <section id="tab-settings" class="section">
       <div class="card" style="margin-top:0;">
         <div class="card-title">
@@ -299,8 +294,8 @@
           Status Printer: Belum terhubung (Nyalakan Bluetooth & Printer Thermal Anda)
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn btn-primary" style="margin-top:0;" onclick="scanBluetoothPrinters()">🔍 Scan Printer Aktif</button>
-          <button class="btn btn-outline" style="margin-top:0;" onclick="testBluetoothPrint()">🧾 Tes Print</button>
+          <button type="button" class="btn btn-primary" style="margin-top:0;" onclick="scanBluetoothPrinters()">🔍 Scan Printer Aktif</button>
+          <button type="button" class="btn btn-outline" style="margin-top:0;" onclick="testBluetoothPrint()">🧾 Tes Print</button>
         </div>
         <div id="btDeviceList"></div>
       </div>
@@ -326,12 +321,11 @@
         <input type="file" id="setQrisFile" accept="image/*" onchange="handleQrisUpload(event)" />
         <div id="qrisPreviewBox" style="text-align:center;margin-bottom:10px;"></div>
 
-        <button class="btn btn-primary" onclick="saveSettings()">💾 Simpan Pengaturan</button>
+        <button type="button" class="btn btn-primary" onclick="saveSettings()">💾 Simpan Pengaturan</button>
       </div>
     </section>
   </main>
 
-  <!-- LAYAR WEB LOKAL NOTA & PEMBAYARAN QRIS -->
   <div id="notaScreen">
     <div class="nota-wrapper" id="notaPrintable">
       <div class="nota-header">
@@ -359,12 +353,12 @@
       <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:12px;" id="notaFooterText"></p>
 
       <div class="nota-actions no-print">
-        <button class="btn btn-primary" onclick="printBluetoothReceipt()">🖨️ Print Bluetooth</button>
-        <button class="btn btn-cafe" onclick="toggleQrisOnNota()">📱 Tampil/Tutup QRIS</button>
-        <button class="btn btn-success" onclick="sendNotaWA()">💬 Kirim WA</button>
-        <button class="btn btn-outline" onclick="closeNotaScreen()">⬅️ Kembali Kasir</button>
+        <button type="button" class="btn btn-primary" onclick="printBluetoothReceipt()">🖨️ Print Bluetooth</button>
+        <button type="button" class="btn btn-cafe" onclick="toggleQrisOnNota()">📱 Tampil/Tutup QRIS</button>
+        <button type="button" class="btn btn-success" onclick="sendNotaWA()">💬 Kirim WA</button>
+        <button type="button" class="btn btn-outline" onclick="closeNotaScreen()">⬅️ Kembali Kasir</button>
       </div>
-      <button class="btn btn-outline no-print" style="margin-top:8px;font-size:12px;padding:8px;" onclick="window.print()">📄 Print Sistem / PDF</button>
+      <button type="button" class="btn btn-outline no-print" style="margin-top:8px;font-size:12px;padding:8px;" onclick="window.print()">📄 Print Sistem / PDF</button>
     </div>
   </div>
 
@@ -398,7 +392,6 @@
     let currentFilter = "ALL";
     let activeNota = null;
 
-    // Bluetooth Printer State
     let scannedDevices = [];
     let connectedDevice = null;
     let connectedServiceUUID = null;
@@ -439,7 +432,7 @@
 
     async function scanBluetoothPrinters() {
       const listEl = document.getElementById("btDeviceList");
-      listEl.innerHTML = `<p style="font-size:12px;color:#0284c7;margin-top:8px;">⏳ Memindai perangkat Bluetooth aktif di sekitar...</p>`;
+      listEl.innerHTML = '<p style="font-size:12px;color:#0284c7;margin-top:8px;">Memindai perangkat Bluetooth aktif di sekitar...</p>';
       scannedDevices = [];
 
       const ble = getCapacitorBle();
@@ -451,7 +444,7 @@
           await ble.requestLEScan({ allowDuplicates: false }, (result) => {
             const dev = result.device;
             if (!dev || !dev.deviceId) return;
-            const name = dev.name || result.localName || "Perangkat Bluetooth (" + dev.deviceId.slice(-5) + ")";
+            const name = dev.name || result.localName || ("Perangkat BT (" + dev.deviceId.slice(-5) + ")");
             if (!scannedDevices.find(d => d.deviceId === dev.deviceId)) {
               scannedDevices.push({ deviceId: dev.deviceId, name: name });
               renderScannedDevices();
@@ -461,10 +454,10 @@
           setTimeout(async () => {
             try { await ble.stopLEScan(); } catch (e) {}
             if (scannedDevices.length === 0) {
-              listEl.innerHTML = `<p style="font-size:12px;color:#dc2626;margin-top:8px;">Tidak ditemukan printer BLE aktif. Pastikan printer menyala & Bluetooth HP aktif, lalu tekan Scan lagi.</p>`;
+              listEl.innerHTML = '<p style="font-size:12px;color:#dc2626;margin-top:8px;">Tidak ditemukan printer BLE aktif. Pastikan printer menyala & Bluetooth HP aktif, lalu tekan Scan lagi.</p>';
               updateBtUi(false, "Scan selesai: Tidak ada perangkat ditemukan.");
             } else {
-              updateBtUi(Boolean(connectedDevice), `Scan selesai: Ditemukan ${scannedDevices.length} perangkat aktif.`);
+              updateBtUi(Boolean(connectedDevice), "Scan selesai: Ditemukan " + scannedDevices.length + " perangkat aktif.");
             }
           }, 5000);
           return;
@@ -473,7 +466,6 @@
         }
       }
 
-      // Fallback Web Bluetooth API
       if (navigator.bluetooth) {
         try {
           updateBtUi(false, "Membuka pemindai Bluetooth browser...");
@@ -485,11 +477,11 @@
           renderScannedDevices();
           await connectWebBluetoothDevice(device);
         } catch (err) {
-          listEl.innerHTML = `<p style="font-size:12px;color:#dc2626;margin-top:8px;">Scan dibatalkan atau Bluetooth tidak aktif: ${err.message}</p>`;
+          listEl.innerHTML = '<p style="font-size:12px;color:#dc2626;margin-top:8px;">Scan dibatalkan atau Bluetooth tidak aktif: ' + err.message + '</p>';
           updateBtUi(false, "Gagal memindai Bluetooth.");
         }
       } else {
-        listEl.innerHTML = `<p style="font-size:12px;color:#dc2626;margin-top:8px;">Bluetooth tidak tersedia di perangkat ini.</p>`;
+        listEl.innerHTML = '<p style="font-size:12px;color:#dc2626;margin-top:8px;">Bluetooth tidak tersedia di perangkat ini.</p>';
       }
     }
 
@@ -497,17 +489,7 @@
       const listEl = document.getElementById("btDeviceList");
       listEl.innerHTML = scannedDevices.map((d, i) => {
         const isConn = connectedDevice && connectedDevice.deviceId === d.deviceId;
-        return `
-          <div class="bt-device-item">
-            <div>
-              <strong style="font-size:13px;">${d.name}</strong>
-              <div style="font-size:11px;color:#64748b;">ID: ${d.deviceId}</div>
-            </div>
-            <button class="btn ${isConn ? 'btn-success' : 'btn-primary'}" style="width:auto;padding:6px 12px;font-size:12px;margin:0;" onclick="connectPrinter(${i})">
-              ${isConn ? '✅ Terhubung' : 'Hubungkan'}
-            </button>
-          </div>
-        `;
+        return '<div class="bt-device-item"><div><strong style="font-size:13px;">' + d.name + '</strong><div style="font-size:11px;color:#64748b;">ID: ' + d.deviceId + '</div></div><button type="button" class="btn ' + (isConn ? 'btn-success' : 'btn-primary') + '" style="width:auto;padding:6px 12px;font-size:12px;margin:0;" onclick="connectPrinter(' + i + ')">' + (isConn ? 'Terhubung' : 'Hubungkan') + '</button></div>';
       }).join("");
     }
 
@@ -523,7 +505,7 @@
       if (!ble) return;
 
       try {
-        updateBtUi(false, `Menghubungkan ke ${target.name}...`);
+        updateBtUi(false, "Menghubungkan ke " + target.name + "...");
         await ble.connect({ deviceId: target.deviceId });
         const servicesRes = await ble.getServices({ deviceId: target.deviceId });
         const services = servicesRes.services || [];
@@ -553,17 +535,17 @@
         settings.savedPrinterName = target.name;
         localStorage.setItem("lk_settings", JSON.stringify(settings));
 
-        updateBtUi(true, `Terhubung ke Printer: ${target.name}`);
+        updateBtUi(true, "Terhubung ke Printer: " + target.name);
         renderScannedDevices();
       } catch (err) {
-        updateBtUi(false, `Gagal terhubung ke ${target.name}: ${err.message}`);
+        updateBtUi(false, "Gagal terhubung ke " + target.name + ": " + err.message);
         alert("Gagal menghubungkan printer: " + err.message);
       }
     }
 
     async function connectWebBluetoothDevice(device) {
       try {
-        updateBtUi(false, `Menghubungkan ke ${device.name || 'Printer'}...`);
+        updateBtUi(false, "Menghubungkan ke " + (device.name || "Printer") + "...");
         const server = await device.gatt.connect();
         let charFound = null;
 
@@ -587,7 +569,7 @@
         webBleDevice = device;
         webBleCharacteristic = charFound;
         connectedDevice = { deviceId: device.id, name: device.name || "Bluetooth Printer" };
-        updateBtUi(true, `Terhubung ke Printer: ${connectedDevice.name}`);
+        updateBtUi(true, "Terhubung ke Printer: " + connectedDevice.name);
         renderScannedDevices();
       } catch (err) {
         updateBtUi(false, "Gagal koneksi Web Bluetooth: " + err.message);
@@ -596,8 +578,8 @@
 
     function buildEscPosBytes(text) {
       const encoder = new TextEncoder();
-      const init = new Uint8Array([0x1B, 0x40]); // ESC @ initialize
-      const feed = new Uint8Array([0x0A, 0x0A, 0x0A, 0x1D, 0x56, 0x41, 0x03]); // feed & cut
+      const init = new Uint8Array([0x1B, 0x40]);
+      const feed = new Uint8Array([0x0A, 0x0A, 0x0A, 0x1D, 0x56, 0x41, 0x03]);
       const body = encoder.encode(text);
       const out = new Uint8Array(init.length + body.length + feed.length);
       out.set(init, 0);
@@ -642,63 +624,41 @@
     }
 
     function formatEscPosReceipt(order) {
-      const line = "--------------------------------
-";
+      const line = "--------------------------------\n";
       let txt = "";
-      txt += settings.title.toUpperCase() + "
-";
-      if (settings.address) txt += settings.address + "
-";
-      if (settings.phone) txt += "Telp: " + settings.phone + "
-";
+      txt += settings.title.toUpperCase() + "\n";
+      if (settings.address) txt += settings.address + "\n";
+      if (settings.phone) txt += "Telp: " + settings.phone + "\n";
       txt += line;
-      txt += `No   : ${order.id}
-`;
-      txt += `Tgl  : ${order.date}
-`;
-      txt += `Plg  : ${order.customer}
-`;
-      txt += `Tipe : ${order.est}
-`;
-      txt += `Bayar: ${order.payMethod}
-`;
+      txt += "No   : " + order.id + "\n";
+      txt += "Tgl  : " + order.date + "\n";
+      txt += "Plg  : " + order.customer + "\n";
+      txt += "Tipe : " + order.est + "\n";
+      txt += "Bayar: " + order.payMethod + "\n";
       txt += line;
       order.items.forEach(item => {
         const sub = Math.round(item.qty * item.price);
-        txt += `${item.name}
-`;
-        txt += `  ${item.qty} ${item.unit} x ${item.price.toLocaleString("id-ID")} = Rp ${sub.toLocaleString("id-ID")}
-`;
+        txt += item.name + "\n";
+        txt += "  " + item.qty + " " + item.unit + " x " + item.price.toLocaleString("id-ID") + " = Rp " + sub.toLocaleString("id-ID") + "\n";
       });
       txt += line;
-      txt += `TOTAL   : Rp ${order.total.toLocaleString("id-ID")}
-`;
-      txt += `DIBAYAR : Rp ${order.paid.toLocaleString("id-ID")}
-`;
-      txt += `KEMBALI : Rp ${order.change.toLocaleString("id-ID")}
-`;
+      txt += "TOTAL   : Rp " + order.total.toLocaleString("id-ID") + "\n";
+      txt += "DIBAYAR : Rp " + order.paid.toLocaleString("id-ID") + "\n";
+      txt += "KEMBALI : Rp " + order.change.toLocaleString("id-ID") + "\n";
       txt += line;
-      txt += (settings.footer || "Terima kasih!") + "
-";
+      txt += (settings.footer || "Terima kasih!") + "\n";
       return txt;
     }
 
     async function testBluetoothPrint() {
       const sampleText =
-        `${settings.title.toUpperCase()}
-` +
-        `--------------------------------
-` +
-        `TES PRINT BLUETOOTH THERMAL
-` +
-        `Status : Koneksi Berhasil!
-` +
-        `Ukuran : 58mm ESC/POS
-` +
-        `--------------------------------
-` +
-        `Terima kasih!
-`;
+        settings.title.toUpperCase() + "\n" +
+        "--------------------------------\n" +
+        "TES PRINT BLUETOOTH THERMAL\n" +
+        "Status : Koneksi Berhasil!\n" +
+        "Ukuran : 58mm ESC/POS\n" +
+        "--------------------------------\n" +
+        "Terima kasih!\n";
       try {
         const sent = await sendRawBytesToPrinter(buildEscPosBytes(sampleText));
         if (!sent) {
@@ -717,7 +677,7 @@
         const receiptText = formatEscPosReceipt(activeNota);
         const sent = await sendRawBytesToPrinter(buildEscPosBytes(receiptText));
         if (!sent) {
-          const goScan = confirm("Printer Bluetooth belum terhubung. Buka pengaturan Scan Bluetooth sekarang? (Klik Cancel untuk Print Sistem/RawBT)");
+          const goScan = confirm("Printer Bluetooth belum terhubung. Buka pengaturan Scan Bluetooth sekarang? (Klik Cancel untuk Print Sistem/PDF)");
           if (goScan) {
             closeNotaScreen();
             switchTab("settings");
@@ -749,7 +709,7 @@
       document.getElementById("setFooter").value = settings.footer;
 
       if (settings.qrisImage) {
-        document.getElementById("qrisPreviewBox").innerHTML = `<img src="${settings.qrisImage}" style="max-width:160px;border-radius:8px;border:1px solid #cbd5e1;" />`;
+        document.getElementById("qrisPreviewBox").innerHTML = '<img src="' + settings.qrisImage + '" style="max-width:160px;border-radius:8px;border:1px solid #cbd5e1;" />';
       }
     }
 
@@ -759,7 +719,7 @@
       const reader = new FileReader();
       reader.onload = function(ev) {
         settings.qrisImage = ev.target.result;
-        document.getElementById("qrisPreviewBox").innerHTML = `<img src="${settings.qrisImage}" style="max-width:160px;border-radius:8px;" />`;
+        document.getElementById("qrisPreviewBox").innerHTML = '<img src="' + settings.qrisImage + '" style="max-width:160px;border-radius:8px;" />';
       };
       reader.readAsDataURL(file);
     }
@@ -777,9 +737,9 @@
 
     function switchTab(tabName) {
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add("active");
+      document.querySelector('.tab[data-tab="' + tabName + '"]').classList.add("active");
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.getElementById(`tab-${tabName}`).classList.add("active");
+      document.getElementById("tab-" + tabName).classList.add("active");
       if (tabName === "antrian") renderOrders();
       if (tabName === "produk") renderManageProducts();
     }
@@ -800,13 +760,9 @@
         return matchCat && matchQ;
       });
 
-      document.getElementById("catalogGrid").innerHTML = filtered.map(p => `
-        <div class="item-card ${p.cat === 'CAFE' ? 'cafe-item' : ''}" onclick="addToCart(${p.id})">
-          <span class="badge ${p.cat === 'CAFE' ? 'cafe' : 'laundry'}">${p.cat === 'CAFE' ? '☕ Kafe' : '🧺 Laundry'}</span>
-          <div class="item-name">${p.name}</div>
-          <div class="item-price">${formatRp(p.price)} / ${p.unit}</div>
-        </div>
-      `).join("");
+      document.getElementById("catalogGrid").innerHTML = filtered.map(p => {
+        return '<div class="item-card ' + (p.cat === 'CAFE' ? 'cafe-item' : '') + '" onclick="addToCart(' + p.id + ')"><span class="badge ' + (p.cat === 'CAFE' ? 'cafe' : 'laundry') + '">' + (p.cat === 'CAFE' ? 'Kafe' : 'Laundry') + '</span><div class="item-name">' + p.name + '</div><div class="item-price">' + formatRp(p.price) + ' / ' + p.unit + '</div></div>';
+      }).join("");
     }
 
     function addToCart(id) {
@@ -840,7 +796,7 @@
     function renderCart() {
       const listEl = document.getElementById("cartList");
       if (cart.length === 0) {
-        listEl.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada item dipilih.</p>`;
+        listEl.innerHTML = '<p style="color:var(--muted);font-size:13px;">Belum ada item dipilih.</p>';
         document.getElementById("cartTotal").innerText = "Rp 0";
         return;
       }
@@ -848,19 +804,8 @@
       listEl.innerHTML = cart.map(c => {
         const sub = Math.round(c.price * c.qty);
         total += sub;
-        return `
-          <div class="cart-row">
-            <div>
-              <div style="font-weight:700;font-size:13px;">${c.name}</div>
-              <div style="font-size:11px;color:var(--muted);">${formatRp(c.price)} / ${c.unit} • Sub: <strong>${formatRp(sub)}</strong></div>
-            </div>
-            <div class="qty-ctrl">
-              <button class="qty-btn" onclick="updateQty(${c.id}, ${c.qty - (c.unit === 'Kg' ? 0.5 : 1)})">-</button>
-              <input class="qty-input" type="number" step="0.1" value="${c.qty}" onchange="updateQty(${c.id}, this.value)" />
-              <button class="qty-btn" onclick="updateQty(${c.id}, ${c.qty + (c.unit === 'Kg' ? 0.5 : 1)})">+</button>
-            </div>
-          </div>
-        `;
+        const stepVal = c.unit === 'Kg' ? 0.5 : 1;
+        return '<div class="cart-row"><div><div style="font-weight:700;font-size:13px;">' + c.name + '</div><div style="font-size:11px;color:var(--muted);">' + formatRp(c.price) + ' / ' + c.unit + ' - Sub: <strong>' + formatRp(sub) + '</strong></div></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="updateQty(' + c.id + ', ' + (c.qty - stepVal) + ')">-</button><input class="qty-input" type="number" step="0.1" value="' + c.qty + '" onchange="updateQty(' + c.id + ', this.value)" /><button type="button" class="qty-btn" onclick="updateQty(' + c.id + ', ' + (c.qty + stepVal) + ')">+</button></div></div>';
       }).join("");
       document.getElementById("cartTotal").innerText = formatRp(total);
     }
@@ -900,6 +845,11 @@
       openNotaScreen(order);
     }
 
+    function openNotaById(id) {
+      const found = orders.find(o => o.id === id);
+      if (found) openNotaScreen(found);
+    }
+
     function openNotaScreen(order) {
       activeNota = order;
       document.getElementById("notaStoreName").innerText = settings.title;
@@ -907,25 +857,20 @@
       document.getElementById("notaStorePhone").innerText = "Telp/WA: " + settings.phone;
       document.getElementById("notaFooterText").innerText = settings.footer;
 
-      document.getElementById("notaMeta").innerHTML = `
-        <strong>No. Nota:</strong> ${order.id}<br/>
-        <strong>Waktu:</strong> ${order.date}<br/>
-        <strong>Pelanggan/Meja:</strong> ${order.customer}<br/>
-        <strong>Estimasi/Tipe:</strong> ${order.est} | <strong>Bayar:</strong> ${order.payMethod}
-      `;
+      document.getElementById("notaMeta").innerHTML =
+        '<strong>No. Nota:</strong> ' + order.id + '<br/>' +
+        '<strong>Waktu:</strong> ' + order.date + '<br/>' +
+        '<strong>Pelanggan/Meja:</strong> ' + order.customer + '<br/>' +
+        '<strong>Estimasi/Tipe:</strong> ' + order.est + ' | <strong>Bayar:</strong> ' + order.payMethod;
 
-      document.getElementById("notaItemsTable").innerHTML = order.items.map(i => `
-        <tr>
-          <td><strong>${i.name}</strong><br/><span style="font-size:11px;color:#64748b;">${i.qty} ${i.unit} x ${formatRp(i.price)}</span></td>
-          <td style="text-align:right;font-weight:700;">${formatRp(Math.round(i.qty * i.price))}</td>
-        </tr>
-      `).join("");
+      document.getElementById("notaItemsTable").innerHTML = order.items.map(i => {
+        return '<tr><td><strong>' + i.name + '</strong><br/><span style="font-size:11px;color:#64748b;">' + i.qty + ' ' + i.unit + ' x ' + formatRp(i.price) + '</span></td><td style="text-align:right;font-weight:700;">' + formatRp(Math.round(i.qty * i.price)) + '</td></tr>';
+      }).join("");
 
       document.getElementById("notaGrandTotal").innerText = formatRp(order.total);
-      document.getElementById("notaPayDetail").innerHTML = `
-        <span>Dibayar: <strong>${formatRp(order.paid)}</strong></span>
-        <span>Kembali: <strong>${formatRp(order.change)}</strong></span>
-      `;
+      document.getElementById("notaPayDetail").innerHTML =
+        '<span>Dibayar: <strong>' + formatRp(order.paid) + '</strong></span>' +
+        '<span>Kembali: <strong>' + formatRp(order.change) + '</strong></span>';
 
       const qrisSec = document.getElementById("notaQrisSection");
       const qrisImg = document.getElementById("notaQrisImg");
@@ -955,11 +900,11 @@
 
     function sendNotaWA() {
       if (!activeNota) return;
-      const lines = activeNota.items.map(i => `- ${i.name} (${i.qty} ${i.unit}): ${formatRp(Math.round(i.qty * i.price))}`).join("\n");
-      const msg = `*NOTA DIGITAL - ${settings.title}*\nNo: ${activeNota.id}\nTanggal: ${activeNota.date}\nPelanggan: ${activeNota.customer}\nEstimasi: ${activeNota.est}\n\n*Rincian:*\n${lines}\n\n*TOTAL: ${formatRp(activeNota.total)}*\nMetode: ${activeNota.payMethod}\nStatus: ${activeNota.status}\n\n${settings.footer}`;
+      const lines = activeNota.items.map(i => "- " + i.name + " (" + i.qty + " " + i.unit + "): " + formatRp(Math.round(i.qty * i.price))).join("\n");
+      const msg = "*NOTA DIGITAL - " + settings.title + "*\nNo: " + activeNota.id + "\nTanggal: " + activeNota.date + "\nPelanggan: " + activeNota.customer + "\nEstimasi: " + activeNota.est + "\n\n*Rincian:*\n" + lines + "\n\n*TOTAL: " + formatRp(activeNota.total) + "*\nMetode: " + activeNota.payMethod + "\nStatus: " + activeNota.status + "\n\n" + settings.footer;
       let phone = (activeNota.phone || "").replace(/[^0-9]/g, "");
       if (phone.startsWith("0")) phone = "62" + phone.slice(1);
-      const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      const url = phone ? ("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg)) : ("https://wa.me/?text=" + encodeURIComponent(msg));
       window.open(url, "_blank");
     }
 
@@ -970,21 +915,11 @@
       document.getElementById("statRevenue").innerText = formatRp(totalRev);
 
       document.getElementById("orderHistoryList").innerHTML = orders.length === 0
-        ? `<p style="color:var(--muted);text-align:center;">Belum ada riwayat transaksi.</p>`
-        : orders.map((o, idx) => `
-          <div class="order-item">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong>${o.id} • ${o.customer}</strong>
-              <span class="status-pill ${o.status === 'SELESAI' ? 'st-selesai' : 'st-proses'}">${o.status}</span>
-            </div>
-            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">${o.date} • ${o.payMethod} • ${o.est}</div>
-            <div style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;">${formatRp(o.total)}</div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn btn-outline" style="padding:7px;font-size:12px;margin:0;" onclick="openNotaScreen(orders[${idx}])">🧾 Buka Nota / QRIS</button>
-              ${o.status !== 'SELESAI' ? `<button class="btn btn-success" style="padding:7px;font-size:12px;margin:0;" onclick="markDone(${idx})">✅ Tandai Selesai</button>` : ''}
-            </div>
-          </div>
-        `).join("");
+        ? '<p style="color:var(--muted);text-align:center;">Belum ada riwayat transaksi.</p>'
+        : orders.map((o, idx) => {
+            const doneBtn = o.status !== 'SELESAI' ? '<button type="button" class="btn btn-success" style="padding:7px;font-size:12px;margin:0;" onclick="markDone(' + idx + ')">Tandai Selesai</button>' : '';
+            return '<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong>' + o.id + ' - ' + o.customer + '</strong><span class="status-pill ' + (o.status === 'SELESAI' ? 'st-selesai' : 'st-proses') + '">' + o.status + '</span></div><div style="font-size:12px;color:var(--muted);margin-bottom:6px;">' + o.date + ' - ' + o.payMethod + ' - ' + o.est + '</div><div style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;">' + formatRp(o.total) + '</div><div style="display:flex;gap:8px;"><button type="button" class="btn btn-outline" style="padding:7px;font-size:12px;margin:0;" onclick="openNotaById(\'' + o.id + '\')">Buka Nota / QRIS</button>' + doneBtn + '</div></div>';
+          }).join("");
     }
 
     function markDone(idx) {
@@ -1015,16 +950,9 @@
     }
 
     function renderManageProducts() {
-      document.getElementById("manageProductList").innerHTML = products.map(p => `
-        <div class="cart-row">
-          <div>
-            <span class="badge ${p.cat === 'CAFE' ? 'cafe' : 'laundry'}">${p.cat}</span>
-            <strong>${p.name}</strong>
-            <div style="font-size:12px;color:var(--muted);">${formatRp(p.price)} / ${p.unit}</div>
-          </div>
-          <button class="btn btn-danger" style="width:auto;padding:6px 10px;font-size:12px;margin:0;" onclick="deleteProduct(${p.id})">Hapus</button>
-        </div>
-      `).join("");
+      document.getElementById("manageProductList").innerHTML = products.map(p => {
+        return '<div class="cart-row"><div><span class="badge ' + (p.cat === 'CAFE' ? 'cafe' : 'laundry') + '">' + p.cat + '</span><strong>' + p.name + '</strong><div style="font-size:12px;color:var(--muted);">' + formatRp(p.price) + ' / ' + p.unit + '</div></div><button type="button" class="btn btn-danger" style="width:auto;padding:6px 10px;font-size:12px;margin:0;" onclick="deleteProduct(' + p.id + ')">Hapus</button></div>';
+      }).join("");
     }
 
     applySettings();
