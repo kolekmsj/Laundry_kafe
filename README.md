@@ -1,9 +1,8 @@
-# POS Laundry & Kafe (Bluetooth Thermal Scan & Print + Web Nota Lokal + QRIS)
+# POS Laundry & Kafe (v4 - Semua Tombol Aktif + Bluetooth Print + QRIS)
 
 Aplikasi kasir Android terpadu untuk **Laundry** dan **Kafe** tanpa scanner kamera.
 
-## Fitur Utama
-- **Scan & Print Bluetooth Thermal:** Memindai printer thermal Bluetooth yang aktif di sekitar HP, menyambungkan perangkat, dan mencetak struk ESC/POS 58mm langsung dari aplikasi (mendukung Capacitor BLE & Web Bluetooth, serta fallback print sistem / RawBT).
-- **Dual Mode Kasir:** Layanan Laundry (Kg/Pcs/Meter + status Antrian/Selesai) & Menu Kafe (Cup/Porsi + Nomor Meja).
-- **Web Nota Lokal & QRIS:** Saat checkout/bayar, layar berubah menjadi Nota Digital lengkap dengan tampilan kode **QRIS** toko.
-- **Pengaturan Dinamis:** Judul aplikasi, sub-judul, alamat, kontak, footer nota, serta gambar QRIS dapat diubah langsung dari menu Pengaturan.
+## Cara Build APK di GitHub
+1. Hapus/timpa file lama di repositori GitHub Anda dengan seluruh isi ZIP ini (pastikan folder `.github`, `www`, `resources`, `package.json`, dan `capacitor.config.json` berada di root repositori).
+2. Buka tab **Actions** di GitHub dan jalankan **Build APK POS Laundry & Kafe**.
+3. Unduh artifact `POS-Laundry-Kafe-APK` yang berisi `POS-Laundry-Kafe.apk`.

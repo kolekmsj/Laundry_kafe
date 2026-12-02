@@ -1,6 +1,6 @@
 {
   "name": "pos-laundry-kafe",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "POS Laundry dan Kafe Offline dengan Bluetooth Thermal Scan & Print, Web Nota Lokal & QRIS",
   "main": "www/index.html",
   "scripts": {
