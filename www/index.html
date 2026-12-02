@@ -42,10 +42,16 @@
     }
     .brand h1 { font-size: 17px; font-weight: 700; line-height: 1.2; }
     .brand p { font-size: 11px; opacity: 0.85; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
     .btn-icon {
       background: rgba(255,255,255,0.16); border: none; color: #fff;
-      padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+      padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
+    .bt-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #ef4444; margin-right: 4px;
+    }
+    .bt-dot.connected { background: #22c55e; }
 
     .tabs {
       display: flex; background: #fff; border-bottom: 1px solid var(--border);
@@ -93,7 +99,7 @@
       background: #fff; border-radius: 12px; padding: 14px;
       border: 1px solid var(--border); margin-top: 14px;
     }
-    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     .cart-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 8px 0; border-bottom: 1px dashed var(--border); gap: 8px;
@@ -107,13 +113,24 @@
 
     .btn {
       width: 100%; padding: 12px; border: none; border-radius: 10px;
-      font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px;
+      font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-cafe { background: var(--cafe); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
+
+    /* Bluetooth Scanner List */
+    .bt-device-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px; border: 1px solid var(--border); border-radius: 8px;
+      margin-top: 8px; background: #f8fafc;
+    }
+    .bt-status-banner {
+      padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; margin-bottom: 10px;
+    }
 
     #notaScreen {
       display: none; position: fixed; inset: 0; background: #0f172a;
@@ -172,17 +189,21 @@
         <p id="headerSubtitle">Kasir Terpadu & Nota Digital</p>
       </div>
     </div>
-    <button class="btn-icon" onclick="switchTab('settings')">⚙️ Setting</button>
+    <div class="header-actions">
+      <button class="btn-icon" onclick="switchTab('settings')"><span class="bt-dot" id="btHeaderDot"></span>🖨️ BT</button>
+      <button class="btn-icon" onclick="switchTab('settings')">⚙️</button>
+    </div>
   </header>
 
   <nav class="tabs">
     <div class="tab active" data-tab="kasir" onclick="switchTab('kasir')">🧾 Kasir</div>
     <div class="tab" data-tab="antrian" onclick="switchTab('antrian')">🧺 Order & Nota</div>
     <div class="tab" data-tab="produk" onclick="switchTab('produk')">📦 Layanan/Menu</div>
-    <div class="tab" data-tab="settings" onclick="switchTab('settings')">⚙️ Pengaturan</div>
+    <div class="tab" data-tab="settings" onclick="switchTab('settings')">🖨️ Printer & Setting</div>
   </nav>
 
   <main class="container">
+    <!-- TAB 1: KASIR -->
     <section id="tab-kasir" class="section active">
       <div class="mode-switch">
         <button class="mode-btn laundry active" id="btnFilterAll" onclick="setFilter('ALL')">Semua</button>
@@ -228,6 +249,7 @@
       </div>
     </section>
 
+    <!-- TAB 2: ANTRIAN & RIWAYAT NOTA -->
     <section id="tab-antrian" class="section">
       <div class="card" style="margin-top:0; margin-bottom:12px;">
         <div class="card-title">Ringkasan Omzet Hari Ini</div>
@@ -239,6 +261,7 @@
       <div id="orderHistoryList"></div>
     </section>
 
+    <!-- TAB 3: KELOLA LAYANAN & MENU -->
     <section id="tab-produk" class="section">
       <div class="card" style="margin-top:0;">
         <div class="card-title">Tambah Layanan Laundry / Menu Kafe</div>
@@ -266,8 +289,23 @@
       </div>
     </section>
 
+    <!-- TAB 4: BLUETOOTH PRINTER & PENGATURAN -->
     <section id="tab-settings" class="section">
       <div class="card" style="margin-top:0;">
+        <div class="card-title">
+          <span>🖨️ Scan & Koneksi Printer Bluetooth</span>
+        </div>
+        <div class="bt-status-banner" id="btStatusText">
+          Status Printer: Belum terhubung (Nyalakan Bluetooth & Printer Thermal Anda)
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn btn-primary" style="margin-top:0;" onclick="scanBluetoothPrinters()">🔍 Scan Printer Aktif</button>
+          <button class="btn btn-outline" style="margin-top:0;" onclick="testBluetoothPrint()">🧾 Tes Print</button>
+        </div>
+        <div id="btDeviceList"></div>
+      </div>
+
+      <div class="card">
         <div class="card-title">Pengaturan Identitas & Judul Aplikasi</div>
         <label style="font-size:12px;font-weight:700;">Judul Utama Aplikasi / Nama Toko</label>
         <input type="text" id="setTitle" placeholder="Contoh: Wash & Brew Laundry Kafe" />
@@ -293,6 +331,7 @@
     </section>
   </main>
 
+  <!-- LAYAR WEB LOKAL NOTA & PEMBAYARAN QRIS -->
   <div id="notaScreen">
     <div class="nota-wrapper" id="notaPrintable">
       <div class="nota-header">
@@ -320,11 +359,12 @@
       <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:12px;" id="notaFooterText"></p>
 
       <div class="nota-actions no-print">
-        <button class="btn btn-primary" onclick="printThermal()">🖨️ Print Thermal</button>
+        <button class="btn btn-primary" onclick="printBluetoothReceipt()">🖨️ Print Bluetooth</button>
         <button class="btn btn-cafe" onclick="toggleQrisOnNota()">📱 Tampil/Tutup QRIS</button>
         <button class="btn btn-success" onclick="sendNotaWA()">💬 Kirim WA</button>
         <button class="btn btn-outline" onclick="closeNotaScreen()">⬅️ Kembali Kasir</button>
       </div>
+      <button class="btn btn-outline no-print" style="margin-top:8px;font-size:12px;padding:8px;" onclick="window.print()">📄 Print Sistem / PDF</button>
     </div>
   </div>
 
@@ -335,7 +375,9 @@
       address: "Jl. Merdeka No. 10",
       phone: "0812-0000-0000",
       footer: "Terima kasih atas kunjungan Anda!",
-      qrisImage: ""
+      qrisImage: "",
+      savedPrinterId: "",
+      savedPrinterName: ""
     };
 
     const defaultProducts = [
@@ -355,6 +397,339 @@
     let cart = [];
     let currentFilter = "ALL";
     let activeNota = null;
+
+    // Bluetooth Printer State
+    let scannedDevices = [];
+    let connectedDevice = null;
+    let connectedServiceUUID = null;
+    let connectedCharUUID = null;
+    let webBleDevice = null;
+    let webBleCharacteristic = null;
+
+    const PRINTER_SERVICE_UUIDS = [
+      "000018f0-0000-1000-8000-00805f9b34fb",
+      "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+      "49535343-fe7d-4ae5-8fa9-9fafd205e455",
+      "0000ffe0-0000-1000-8000-00805f9b34fb"
+    ];
+    const PRINTER_CHAR_UUIDS = [
+      "00002af1-0000-1000-8000-00805f9b34fb",
+      "bef8d6c9-9c21-4c9e-b632-bd58c1009f9f",
+      "49535343-8841-43f4-a8d4-ecbe34729bb3",
+      "0000ffe1-0000-1000-8000-00805f9b34fb"
+    ];
+
+    function getCapacitorBle() {
+      return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BluetoothLe
+        ? window.Capacitor.Plugins.BluetoothLe
+        : null;
+    }
+
+    function updateBtUi(connected, text) {
+      const dot = document.getElementById("btHeaderDot");
+      const statusEl = document.getElementById("btStatusText");
+      if (dot) dot.classList.toggle("connected", connected);
+      if (statusEl) {
+        statusEl.innerText = text;
+        statusEl.style.background = connected ? "#dcfce7" : "#eff6ff";
+        statusEl.style.color = connected ? "#166534" : "#1e40af";
+        statusEl.style.borderColor = connected ? "#86efac" : "#bfdbfe";
+      }
+    }
+
+    async function scanBluetoothPrinters() {
+      const listEl = document.getElementById("btDeviceList");
+      listEl.innerHTML = `<p style="font-size:12px;color:#0284c7;margin-top:8px;">⏳ Memindai perangkat Bluetooth aktif di sekitar...</p>`;
+      scannedDevices = [];
+
+      const ble = getCapacitorBle();
+      if (ble) {
+        try {
+          await ble.initialize({ androidNeverForLocation: true });
+          updateBtUi(false, "Memindai printer Bluetooth aktif (5 detik)...");
+
+          await ble.requestLEScan({ allowDuplicates: false }, (result) => {
+            const dev = result.device;
+            if (!dev || !dev.deviceId) return;
+            const name = dev.name || result.localName || "Perangkat Bluetooth (" + dev.deviceId.slice(-5) + ")";
+            if (!scannedDevices.find(d => d.deviceId === dev.deviceId)) {
+              scannedDevices.push({ deviceId: dev.deviceId, name: name });
+              renderScannedDevices();
+            }
+          });
+
+          setTimeout(async () => {
+            try { await ble.stopLEScan(); } catch (e) {}
+            if (scannedDevices.length === 0) {
+              listEl.innerHTML = `<p style="font-size:12px;color:#dc2626;margin-top:8px;">Tidak ditemukan printer BLE aktif. Pastikan printer menyala & Bluetooth HP aktif, lalu tekan Scan lagi.</p>`;
+              updateBtUi(false, "Scan selesai: Tidak ada perangkat ditemukan.");
+            } else {
+              updateBtUi(Boolean(connectedDevice), `Scan selesai: Ditemukan ${scannedDevices.length} perangkat aktif.`);
+            }
+          }, 5000);
+          return;
+        } catch (err) {
+          console.warn("Capacitor BLE scan error:", err);
+        }
+      }
+
+      // Fallback Web Bluetooth API
+      if (navigator.bluetooth) {
+        try {
+          updateBtUi(false, "Membuka pemindai Bluetooth browser...");
+          const device = await navigator.bluetooth.requestDevice({
+            acceptAllDevices: true,
+            optionalServices: PRINTER_SERVICE_UUIDS
+          });
+          scannedDevices = [{ deviceId: device.id, name: device.name || "Bluetooth Printer", rawWebDevice: device }];
+          renderScannedDevices();
+          await connectWebBluetoothDevice(device);
+        } catch (err) {
+          listEl.innerHTML = `<p style="font-size:12px;color:#dc2626;margin-top:8px;">Scan dibatalkan atau Bluetooth tidak aktif: ${err.message}</p>`;
+          updateBtUi(false, "Gagal memindai Bluetooth.");
+        }
+      } else {
+        listEl.innerHTML = `<p style="font-size:12px;color:#dc2626;margin-top:8px;">Bluetooth tidak tersedia di perangkat ini.</p>`;
+      }
+    }
+
+    function renderScannedDevices() {
+      const listEl = document.getElementById("btDeviceList");
+      listEl.innerHTML = scannedDevices.map((d, i) => {
+        const isConn = connectedDevice && connectedDevice.deviceId === d.deviceId;
+        return `
+          <div class="bt-device-item">
+            <div>
+              <strong style="font-size:13px;">${d.name}</strong>
+              <div style="font-size:11px;color:#64748b;">ID: ${d.deviceId}</div>
+            </div>
+            <button class="btn ${isConn ? 'btn-success' : 'btn-primary'}" style="width:auto;padding:6px 12px;font-size:12px;margin:0;" onclick="connectPrinter(${i})">
+              ${isConn ? '✅ Terhubung' : 'Hubungkan'}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function connectPrinter(index) {
+      const target = scannedDevices[index];
+      if (!target) return;
+      if (target.rawWebDevice) {
+        await connectWebBluetoothDevice(target.rawWebDevice);
+        return;
+      }
+
+      const ble = getCapacitorBle();
+      if (!ble) return;
+
+      try {
+        updateBtUi(false, `Menghubungkan ke ${target.name}...`);
+        await ble.connect({ deviceId: target.deviceId });
+        const servicesRes = await ble.getServices({ deviceId: target.deviceId });
+        const services = servicesRes.services || [];
+
+        let foundSvc = null;
+        let foundChar = null;
+
+        for (const svc of services) {
+          for (const ch of (svc.characteristics || [])) {
+            if (ch.properties && (ch.properties.write || ch.properties.writeWithoutResponse)) {
+              foundSvc = svc.uuid;
+              foundChar = ch.uuid;
+              break;
+            }
+          }
+          if (foundChar) break;
+        }
+
+        if (!foundSvc || !foundChar) {
+          throw new Error("Karakteristik cetak ESC/POS tidak ditemukan pada perangkat ini.");
+        }
+
+        connectedDevice = target;
+        connectedServiceUUID = foundSvc;
+        connectedCharUUID = foundChar;
+        settings.savedPrinterId = target.deviceId;
+        settings.savedPrinterName = target.name;
+        localStorage.setItem("lk_settings", JSON.stringify(settings));
+
+        updateBtUi(true, `Terhubung ke Printer: ${target.name}`);
+        renderScannedDevices();
+      } catch (err) {
+        updateBtUi(false, `Gagal terhubung ke ${target.name}: ${err.message}`);
+        alert("Gagal menghubungkan printer: " + err.message);
+      }
+    }
+
+    async function connectWebBluetoothDevice(device) {
+      try {
+        updateBtUi(false, `Menghubungkan ke ${device.name || 'Printer'}...`);
+        const server = await device.gatt.connect();
+        let charFound = null;
+
+        for (const svcUuid of PRINTER_SERVICE_UUIDS) {
+          try {
+            const service = await server.getPrimaryService(svcUuid);
+            for (const charUuid of PRINTER_CHAR_UUIDS) {
+              try {
+                const ch = await service.getCharacteristic(charUuid);
+                if (ch.properties.write || ch.properties.writeWithoutResponse) {
+                  charFound = ch;
+                  break;
+                }
+              } catch (e) {}
+            }
+            if (charFound) break;
+          } catch (e) {}
+        }
+
+        if (!charFound) throw new Error("Service printer thermal tidak cocok.");
+        webBleDevice = device;
+        webBleCharacteristic = charFound;
+        connectedDevice = { deviceId: device.id, name: device.name || "Bluetooth Printer" };
+        updateBtUi(true, `Terhubung ke Printer: ${connectedDevice.name}`);
+        renderScannedDevices();
+      } catch (err) {
+        updateBtUi(false, "Gagal koneksi Web Bluetooth: " + err.message);
+      }
+    }
+
+    function buildEscPosBytes(text) {
+      const encoder = new TextEncoder();
+      const init = new Uint8Array([0x1B, 0x40]); // ESC @ initialize
+      const feed = new Uint8Array([0x0A, 0x0A, 0x0A, 0x1D, 0x56, 0x41, 0x03]); // feed & cut
+      const body = encoder.encode(text);
+      const out = new Uint8Array(init.length + body.length + feed.length);
+      out.set(init, 0);
+      out.set(body, init.length);
+      out.set(feed, init.length + body.length);
+      return out;
+    }
+
+    async function sendRawBytesToPrinter(bytes) {
+      const CHUNK = 100;
+      const ble = getCapacitorBle();
+
+      if (ble && connectedDevice && connectedServiceUUID && connectedCharUUID) {
+        for (let i = 0; i < bytes.length; i += CHUNK) {
+          const slice = Array.from(bytes.slice(i, i + CHUNK));
+          const dataView = new DataView(new Uint8Array(slice).buffer);
+          await ble.write({
+            deviceId: connectedDevice.deviceId,
+            service: connectedServiceUUID,
+            characteristic: connectedCharUUID,
+            value: dataView
+          });
+          await new Promise(r => setTimeout(r, 30));
+        }
+        return true;
+      }
+
+      if (webBleCharacteristic) {
+        for (let i = 0; i < bytes.length; i += CHUNK) {
+          const chunk = bytes.slice(i, i + CHUNK);
+          if (webBleCharacteristic.properties.writeWithoutResponse) {
+            await webBleCharacteristic.writeValueWithoutResponse(chunk);
+          } else {
+            await webBleCharacteristic.writeValue(chunk);
+          }
+          await new Promise(r => setTimeout(r, 30));
+        }
+        return true;
+      }
+
+      return false;
+    }
+
+    function formatEscPosReceipt(order) {
+      const line = "--------------------------------
+";
+      let txt = "";
+      txt += settings.title.toUpperCase() + "
+";
+      if (settings.address) txt += settings.address + "
+";
+      if (settings.phone) txt += "Telp: " + settings.phone + "
+";
+      txt += line;
+      txt += `No   : ${order.id}
+`;
+      txt += `Tgl  : ${order.date}
+`;
+      txt += `Plg  : ${order.customer}
+`;
+      txt += `Tipe : ${order.est}
+`;
+      txt += `Bayar: ${order.payMethod}
+`;
+      txt += line;
+      order.items.forEach(item => {
+        const sub = Math.round(item.qty * item.price);
+        txt += `${item.name}
+`;
+        txt += `  ${item.qty} ${item.unit} x ${item.price.toLocaleString("id-ID")} = Rp ${sub.toLocaleString("id-ID")}
+`;
+      });
+      txt += line;
+      txt += `TOTAL   : Rp ${order.total.toLocaleString("id-ID")}
+`;
+      txt += `DIBAYAR : Rp ${order.paid.toLocaleString("id-ID")}
+`;
+      txt += `KEMBALI : Rp ${order.change.toLocaleString("id-ID")}
+`;
+      txt += line;
+      txt += (settings.footer || "Terima kasih!") + "
+";
+      return txt;
+    }
+
+    async function testBluetoothPrint() {
+      const sampleText =
+        `${settings.title.toUpperCase()}
+` +
+        `--------------------------------
+` +
+        `TES PRINT BLUETOOTH THERMAL
+` +
+        `Status : Koneksi Berhasil!
+` +
+        `Ukuran : 58mm ESC/POS
+` +
+        `--------------------------------
+` +
+        `Terima kasih!
+`;
+      try {
+        const sent = await sendRawBytesToPrinter(buildEscPosBytes(sampleText));
+        if (!sent) {
+          alert("Printer Bluetooth belum terhubung. Silakan tekan 'Scan Printer Aktif' dan pilih printer Anda dulu.");
+        } else {
+          alert("Tes print terkirim ke printer!");
+        }
+      } catch (err) {
+        alert("Gagal mencetak: " + err.message);
+      }
+    }
+
+    async function printBluetoothReceipt() {
+      if (!activeNota) return;
+      try {
+        const receiptText = formatEscPosReceipt(activeNota);
+        const sent = await sendRawBytesToPrinter(buildEscPosBytes(receiptText));
+        if (!sent) {
+          const goScan = confirm("Printer Bluetooth belum terhubung. Buka pengaturan Scan Bluetooth sekarang? (Klik Cancel untuk Print Sistem/RawBT)");
+          if (goScan) {
+            closeNotaScreen();
+            switchTab("settings");
+            scanBluetoothPrinters();
+          } else {
+            window.print();
+          }
+        }
+      } catch (err) {
+        alert("Gagal mencetak ke Bluetooth: " + err.message);
+      }
+    }
 
     function formatRp(num) {
       return "Rp " + Number(num || 0).toLocaleString("id-ID");
@@ -576,10 +951,6 @@
 
     function closeNotaScreen() {
       document.getElementById("notaScreen").classList.remove("active");
-    }
-
-    function printThermal() {
-      window.print();
     }
 
     function sendNotaWA() {
