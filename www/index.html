@@ -18,7 +18,7 @@
       --success: #16a34a;
       --danger: #dc2626;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
 
     header {
@@ -45,7 +45,7 @@
     .header-actions { display: flex; gap: 6px; align-items: center; }
     .btn-icon {
       background: rgba(255,255,255,0.16); border: none; color: #fff;
-      padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .bt-dot {
       display: inline-block; width: 8px; height: 8px; border-radius: 50%;
@@ -59,7 +59,7 @@
     }
     .tab {
       flex: 1; text-align: center; padding: 12px 6px; font-size: 13px; font-weight: 600;
-      color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer;
+      color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; user-select: none;
     }
     .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
@@ -70,7 +70,7 @@
     .mode-switch { display: flex; gap: 8px; margin-bottom: 12px; }
     .mode-btn {
       flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--border);
-      background: #fff; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.15s;
+      background: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
     }
     .mode-btn.laundry.active { border-color: var(--primary); background: #e0f2fe; color: var(--primary-dark); }
     .mode-btn.cafe.active { border-color: var(--cafe); background: #fef3c7; color: var(--cafe-dark); }
@@ -82,9 +82,9 @@
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .item-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; cursor: pointer; position: relative; transition: transform 0.1s;
+      padding: 12px; cursor: pointer; position: relative; user-select: none;
     }
-    .item-card:active { transform: scale(0.98); }
+    .item-card:active { transform: scale(0.98); background: #f8fafc; }
     .badge {
       display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
       border-radius: 99px; margin-bottom: 6px;
@@ -106,7 +106,7 @@
     }
     .qty-ctrl { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
-      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+      width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border);
       background: #f8fafc; font-weight: 700; cursor: pointer;
     }
     .qty-input { width: 54px; text-align: center; padding: 4px; margin: 0; font-weight: 700; }
@@ -189,33 +189,33 @@
       </div>
     </div>
     <div class="header-actions">
-      <button type="button" class="btn-icon" onclick="switchTab('settings')"><span class="bt-dot" id="btHeaderDot"></span>🖨️ BT</button>
-      <button type="button" class="btn-icon" onclick="switchTab('settings')">⚙️</button>
+      <button type="button" class="btn-icon" id="btnTopBt"><span class="bt-dot" id="btHeaderDot"></span>BT</button>
+      <button type="button" class="btn-icon" id="btnTopSet">Setting</button>
     </div>
   </header>
 
-  <nav class="tabs">
-    <div class="tab active" data-tab="kasir" onclick="switchTab('kasir')">🧾 Kasir</div>
-    <div class="tab" data-tab="antrian" onclick="switchTab('antrian')">🧺 Order & Nota</div>
-    <div class="tab" data-tab="produk" onclick="switchTab('produk')">📦 Layanan/Menu</div>
-    <div class="tab" data-tab="settings" onclick="switchTab('settings')">🖨️ Printer & Setting</div>
+  <nav class="tabs" id="mainTabs">
+    <div class="tab active" data-tab="kasir">Kasir</div>
+    <div class="tab" data-tab="antrian">Order & Nota</div>
+    <div class="tab" data-tab="produk">Layanan/Menu</div>
+    <div class="tab" data-tab="settings">Printer & Setting</div>
   </nav>
 
   <main class="container">
     <section id="tab-kasir" class="section active">
       <div class="mode-switch">
-        <button type="button" class="mode-btn laundry active" id="btnFilterAll" onclick="setFilter('ALL')">Semua</button>
-        <button type="button" class="mode-btn laundry" id="btnFilterLaundry" onclick="setFilter('LAUNDRY')">🧺 Laundry</button>
-        <button type="button" class="mode-btn cafe" id="btnFilterCafe" onclick="setFilter('CAFE')">☕ Kafe</button>
+        <button type="button" class="mode-btn laundry active" id="btnFilterAll">Semua</button>
+        <button type="button" class="mode-btn laundry" id="btnFilterLaundry">Laundry</button>
+        <button type="button" class="mode-btn cafe" id="btnFilterCafe">Kafe</button>
       </div>
 
-      <input type="text" id="searchItem" placeholder="Cari layanan laundry atau menu kafe..." oninput="renderCatalog()" />
+      <input type="text" id="searchItem" placeholder="Cari layanan laundry atau menu kafe..." />
       <div class="grid" id="catalogGrid"></div>
 
       <div class="card">
         <div class="card-title">
           <span>Keranjang Transaksi</span>
-          <span style="color:var(--danger);font-size:12px;cursor:pointer;" onclick="clearCart()">Kosongkan</span>
+          <span style="color:var(--danger);font-size:12px;cursor:pointer;" id="btnClearCart">Kosongkan</span>
         </div>
         <div id="cartList"><p style="color:var(--muted);font-size:13px;">Belum ada item dipilih.</p></div>
 
@@ -224,15 +224,15 @@
           <input type="tel" id="custPhone" placeholder="No. WhatsApp Pelanggan (opsional, mis: 62812...)" />
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <select id="payMethod">
-              <option value="TUNAI">💵 Tunai</option>
-              <option value="QRIS">📱 QRIS</option>
-              <option value="TRANSFER">🏦 Transfer</option>
+              <option value="TUNAI">Tunai</option>
+              <option value="QRIS">QRIS</option>
+              <option value="TRANSFER">Transfer</option>
             </select>
             <select id="laundryEst">
-              <option value="Langsung / Kafe">⚡ Langsung / Kafe</option>
-              <option value="Reguler (2 Hari)">🧺 Reguler (2 Hari)</option>
-              <option value="Kilat (1 Hari)">🚀 Kilat (1 Hari)</option>
-              <option value="Express (6 Jam)">⏱️ Express (6 Jam)</option>
+              <option value="Langsung / Kafe">Langsung / Kafe</option>
+              <option value="Reguler (2 Hari)">Reguler (2 Hari)</option>
+              <option value="Kilat (1 Hari)">Kilat (1 Hari)</option>
+              <option value="Express (6 Jam)">Express (6 Jam)</option>
             </select>
           </div>
           <input type="number" id="cashPaid" placeholder="Nominal Uang Diterima (Kosongkan jika pas / QRIS)" />
@@ -243,7 +243,7 @@
           <span id="cartTotal">Rp 0</span>
         </div>
 
-        <button type="button" class="btn btn-primary" onclick="processCheckout()">💳 Bayar & Buka Web Nota Lokal</button>
+        <button type="button" class="btn btn-primary" id="btnCheckout">Bayar & Buka Web Nota Lokal</button>
       </div>
     </section>
 
@@ -262,8 +262,8 @@
       <div class="card" style="margin-top:0;">
         <div class="card-title">Tambah Layanan Laundry / Menu Kafe</div>
         <select id="newCat">
-          <option value="LAUNDRY">🧺 Laundry</option>
-          <option value="CAFE">☕ Kafe</option>
+          <option value="LAUNDRY">Laundry</option>
+          <option value="CAFE">Kafe</option>
         </select>
         <input type="text" id="newName" placeholder="Nama Layanan / Menu (mis: Cuci Komplit / Kopi Susu)" />
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -276,7 +276,7 @@
             <option value="Meter">Per Meter</option>
           </select>
         </div>
-        <button type="button" class="btn btn-success" onclick="addProduct()">+ Simpan ke Daftar</button>
+        <button type="button" class="btn btn-success" id="btnAddProduct">+ Simpan ke Daftar</button>
       </div>
 
       <div class="card">
@@ -288,14 +288,14 @@
     <section id="tab-settings" class="section">
       <div class="card" style="margin-top:0;">
         <div class="card-title">
-          <span>🖨️ Scan & Koneksi Printer Bluetooth</span>
+          <span>Scan & Koneksi Printer Bluetooth</span>
         </div>
         <div class="bt-status-banner" id="btStatusText">
           Status Printer: Belum terhubung (Nyalakan Bluetooth & Printer Thermal Anda)
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button type="button" class="btn btn-primary" style="margin-top:0;" onclick="scanBluetoothPrinters()">🔍 Scan Printer Aktif</button>
-          <button type="button" class="btn btn-outline" style="margin-top:0;" onclick="testBluetoothPrint()">🧾 Tes Print</button>
+          <button type="button" class="btn btn-primary" style="margin-top:0;" id="btnScanBt">Scan Printer Aktif</button>
+          <button type="button" class="btn btn-outline" style="margin-top:0;" id="btnTestBt">Tes Print</button>
         </div>
         <div id="btDeviceList"></div>
       </div>
@@ -318,10 +318,10 @@
         <input type="text" id="setFooter" placeholder="Terima kasih! Barang laundry >30 hari di luar tanggung jawab kami." />
 
         <label style="font-size:12px;font-weight:700;display:block;margin-top:8px;">Upload Gambar QRIS Pembayaran</label>
-        <input type="file" id="setQrisFile" accept="image/*" onchange="handleQrisUpload(event)" />
+        <input type="file" id="setQrisFile" accept="image/*" />
         <div id="qrisPreviewBox" style="text-align:center;margin-bottom:10px;"></div>
 
-        <button type="button" class="btn btn-primary" onclick="saveSettings()">💾 Simpan Pengaturan</button>
+        <button type="button" class="btn btn-primary" id="btnSaveSettings">Simpan Pengaturan</button>
       </div>
     </section>
   </main>
@@ -353,12 +353,12 @@
       <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:12px;" id="notaFooterText"></p>
 
       <div class="nota-actions no-print">
-        <button type="button" class="btn btn-primary" onclick="printBluetoothReceipt()">🖨️ Print Bluetooth</button>
-        <button type="button" class="btn btn-cafe" onclick="toggleQrisOnNota()">📱 Tampil/Tutup QRIS</button>
-        <button type="button" class="btn btn-success" onclick="sendNotaWA()">💬 Kirim WA</button>
-        <button type="button" class="btn btn-outline" onclick="closeNotaScreen()">⬅️ Kembali Kasir</button>
+        <button type="button" class="btn btn-primary" id="btnNotaBtPrint">Print Bluetooth</button>
+        <button type="button" class="btn btn-cafe" id="btnNotaQris">Tampil/Tutup QRIS</button>
+        <button type="button" class="btn btn-success" id="btnNotaWa">Kirim WA</button>
+        <button type="button" class="btn btn-outline" id="btnNotaClose">Kembali Kasir</button>
       </div>
-      <button type="button" class="btn btn-outline no-print" style="margin-top:8px;font-size:12px;padding:8px;" onclick="window.print()">📄 Print Sistem / PDF</button>
+      <button type="button" class="btn btn-outline no-print" style="margin-top:8px;font-size:12px;padding:8px;" id="btnNotaSysPrint">Print Sistem / PDF</button>
     </div>
   </div>
 
@@ -385,9 +385,18 @@
       { id: 8, cat: "CAFE", name: "Nasi Goreng Spesial", price: 20000, unit: "Porsi" }
     ];
 
-    let settings = JSON.parse(localStorage.getItem("lk_settings")) || defaultSettings;
-    let products = JSON.parse(localStorage.getItem("lk_products")) || defaultProducts;
-    let orders = JSON.parse(localStorage.getItem("lk_orders")) || [];
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let settings = safeLoad("lk_settings", defaultSettings);
+    let products = safeLoad("lk_products", defaultProducts);
+    let orders = safeLoad("lk_orders", []);
     let cart = [];
     let currentFilter = "ALL";
     let activeNota = null;
@@ -413,7 +422,7 @@
     ];
 
     function getCapacitorBle() {
-      return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BluetoothLe
+      return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BluetoothLe)
         ? window.Capacitor.Plugins.BluetoothLe
         : null;
     }
@@ -441,17 +450,17 @@
           await ble.initialize({ androidNeverForLocation: true });
           updateBtUi(false, "Memindai printer Bluetooth aktif (5 detik)...");
 
-          await ble.requestLEScan({ allowDuplicates: false }, (result) => {
+          await ble.requestLEScan({ allowDuplicates: false }, function(result) {
             const dev = result.device;
             if (!dev || !dev.deviceId) return;
             const name = dev.name || result.localName || ("Perangkat BT (" + dev.deviceId.slice(-5) + ")");
-            if (!scannedDevices.find(d => d.deviceId === dev.deviceId)) {
+            if (!scannedDevices.find(function(d) { return d.deviceId === dev.deviceId; })) {
               scannedDevices.push({ deviceId: dev.deviceId, name: name });
               renderScannedDevices();
             }
           });
 
-          setTimeout(async () => {
+          setTimeout(async function() {
             try { await ble.stopLEScan(); } catch (e) {}
             if (scannedDevices.length === 0) {
               listEl.innerHTML = '<p style="font-size:12px;color:#dc2626;margin-top:8px;">Tidak ditemukan printer BLE aktif. Pastikan printer menyala & Bluetooth HP aktif, lalu tekan Scan lagi.</p>';
@@ -487,9 +496,9 @@
 
     function renderScannedDevices() {
       const listEl = document.getElementById("btDeviceList");
-      listEl.innerHTML = scannedDevices.map((d, i) => {
+      listEl.innerHTML = scannedDevices.map(function(d, i) {
         const isConn = connectedDevice && connectedDevice.deviceId === d.deviceId;
-        return '<div class="bt-device-item"><div><strong style="font-size:13px;">' + d.name + '</strong><div style="font-size:11px;color:#64748b;">ID: ' + d.deviceId + '</div></div><button type="button" class="btn ' + (isConn ? 'btn-success' : 'btn-primary') + '" style="width:auto;padding:6px 12px;font-size:12px;margin:0;" onclick="connectPrinter(' + i + ')">' + (isConn ? 'Terhubung' : 'Hubungkan') + '</button></div>';
+        return '<div class="bt-device-item"><div><strong style="font-size:13px;">' + d.name + '</strong><div style="font-size:11px;color:#64748b;">ID: ' + d.deviceId + '</div></div><button type="button" class="btn ' + (isConn ? 'btn-success' : 'btn-primary') + '" style="width:auto;padding:6px 12px;font-size:12px;margin:0;" data-bt-idx="' + i + '">' + (isConn ? 'Terhubung' : 'Hubungkan') + '</button></div>';
       }).join("");
     }
 
@@ -513,8 +522,11 @@
         let foundSvc = null;
         let foundChar = null;
 
-        for (const svc of services) {
-          for (const ch of (svc.characteristics || [])) {
+        for (let s = 0; s < services.length; s++) {
+          const svc = services[s];
+          const chars = svc.characteristics || [];
+          for (let c = 0; c < chars.length; c++) {
+            const ch = chars[c];
             if (ch.properties && (ch.properties.write || ch.properties.writeWithoutResponse)) {
               foundSvc = svc.uuid;
               foundChar = ch.uuid;
@@ -549,12 +561,12 @@
         const server = await device.gatt.connect();
         let charFound = null;
 
-        for (const svcUuid of PRINTER_SERVICE_UUIDS) {
+        for (let s = 0; s < PRINTER_SERVICE_UUIDS.length; s++) {
           try {
-            const service = await server.getPrimaryService(svcUuid);
-            for (const charUuid of PRINTER_CHAR_UUIDS) {
+            const service = await server.getPrimaryService(PRINTER_SERVICE_UUIDS[s]);
+            for (let c = 0; c < PRINTER_CHAR_UUIDS.length; c++) {
               try {
-                const ch = await service.getCharacteristic(charUuid);
+                const ch = await service.getCharacteristic(PRINTER_CHAR_UUIDS[c]);
                 if (ch.properties.write || ch.properties.writeWithoutResponse) {
                   charFound = ch;
                   break;
@@ -602,7 +614,7 @@
             characteristic: connectedCharUUID,
             value: dataView
           });
-          await new Promise(r => setTimeout(r, 30));
+          await new Promise(function(r) { setTimeout(r, 30); });
         }
         return true;
       }
@@ -615,7 +627,7 @@
           } else {
             await webBleCharacteristic.writeValue(chunk);
           }
-          await new Promise(r => setTimeout(r, 30));
+          await new Promise(function(r) { setTimeout(r, 30); });
         }
         return true;
       }
@@ -636,7 +648,7 @@
       txt += "Tipe : " + order.est + "\n";
       txt += "Bayar: " + order.payMethod + "\n";
       txt += line;
-      order.items.forEach(item => {
+      order.items.forEach(function(item) {
         const sub = Math.round(item.qty * item.price);
         txt += item.name + "\n";
         txt += "  " + item.qty + " " + item.unit + " x " + item.price.toLocaleString("id-ID") + " = Rp " + sub.toLocaleString("id-ID") + "\n";
@@ -699,7 +711,7 @@
       document.title = settings.title;
       document.getElementById("headerTitle").innerText = settings.title;
       document.getElementById("headerSubtitle").innerText = settings.subtitle;
-      const initials = settings.title.split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase() || "LK";
+      const initials = settings.title.split(" ").map(function(w) { return w[0]; }).join("").substring(0, 2).toUpperCase() || "LK";
       document.getElementById("headerLogo").innerText = initials;
 
       document.getElementById("setTitle").value = settings.title;
@@ -736,10 +748,12 @@
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      document.querySelector('.tab[data-tab="' + tabName + '"]').classList.add("active");
-      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
+      const activeTab = document.querySelector('.tab[data-tab="' + tabName + '"]');
+      if (activeTab) activeTab.classList.add("active");
+      document.querySelectorAll(".section").forEach(function(s) { s.classList.remove("active"); });
+      const activeSec = document.getElementById("tab-" + tabName);
+      if (activeSec) activeSec.classList.add("active");
       if (tabName === "antrian") renderOrders();
       if (tabName === "produk") renderManageProducts();
     }
@@ -754,36 +768,37 @@
 
     function renderCatalog() {
       const q = document.getElementById("searchItem").value.toLowerCase();
-      const filtered = products.filter(p => {
+      const filtered = products.filter(function(p) {
         const matchCat = currentFilter === "ALL" || p.cat === currentFilter;
         const matchQ = p.name.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
-      document.getElementById("catalogGrid").innerHTML = filtered.map(p => {
-        return '<div class="item-card ' + (p.cat === 'CAFE' ? 'cafe-item' : '') + '" onclick="addToCart(' + p.id + ')"><span class="badge ' + (p.cat === 'CAFE' ? 'cafe' : 'laundry') + '">' + (p.cat === 'CAFE' ? 'Kafe' : 'Laundry') + '</span><div class="item-name">' + p.name + '</div><div class="item-price">' + formatRp(p.price) + ' / ' + p.unit + '</div></div>';
+      document.getElementById("catalogGrid").innerHTML = filtered.map(function(p) {
+        return '<div class="item-card ' + (p.cat === 'CAFE' ? 'cafe-item' : '') + '" data-add-id="' + p.id + '"><span class="badge ' + (p.cat === 'CAFE' ? 'cafe' : 'laundry') + '">' + (p.cat === 'CAFE' ? 'Kafe' : 'Laundry') + '</span><div class="item-name">' + p.name + '</div><div class="item-price">' + formatRp(p.price) + ' / ' + p.unit + '</div></div>';
       }).join("");
     }
 
     function addToCart(id) {
-      const prod = products.find(p => p.id === id);
-      const existing = cart.find(c => c.id === id);
+      const prod = products.find(function(p) { return p.id === id; });
+      if (!prod) return;
+      const existing = cart.find(function(c) { return c.id === id; });
       if (existing) {
         existing.qty = Number((existing.qty + 1).toFixed(2));
       } else {
-        cart.push({ ...prod, qty: 1 });
+        cart.push({ id: prod.id, cat: prod.cat, name: prod.name, price: prod.price, unit: prod.unit, qty: 1 });
       }
       renderCart();
     }
 
     function updateQty(id, val) {
-      const item = cart.find(c => c.id === id);
+      const item = cart.find(function(c) { return c.id === id; });
       if (!item) return;
       const num = parseFloat(val);
       if (isNaN(num) || num <= 0) {
-        cart = cart.filter(c => c.id !== id);
+        cart = cart.filter(function(c) { return c.id !== id; });
       } else {
-        item.qty = num;
+        item.qty = Number(num.toFixed(2));
       }
       renderCart();
     }
@@ -801,35 +816,35 @@
         return;
       }
       let total = 0;
-      listEl.innerHTML = cart.map(c => {
+      listEl.innerHTML = cart.map(function(c) {
         const sub = Math.round(c.price * c.qty);
         total += sub;
         const stepVal = c.unit === 'Kg' ? 0.5 : 1;
-        return '<div class="cart-row"><div><div style="font-weight:700;font-size:13px;">' + c.name + '</div><div style="font-size:11px;color:var(--muted);">' + formatRp(c.price) + ' / ' + c.unit + ' - Sub: <strong>' + formatRp(sub) + '</strong></div></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="updateQty(' + c.id + ', ' + (c.qty - stepVal) + ')">-</button><input class="qty-input" type="number" step="0.1" value="' + c.qty + '" onchange="updateQty(' + c.id + ', this.value)" /><button type="button" class="qty-btn" onclick="updateQty(' + c.id + ', ' + (c.qty + stepVal) + ')">+</button></div></div>';
+        return '<div class="cart-row"><div><div style="font-weight:700;font-size:13px;">' + c.name + '</div><div style="font-size:11px;color:var(--muted);">' + formatRp(c.price) + ' / ' + c.unit + ' - Sub: <strong>' + formatRp(sub) + '</strong></div></div><div class="qty-ctrl"><button type="button" class="qty-btn" data-qty-id="' + c.id + '" data-qty-val="' + (c.qty - stepVal) + '">-</button><input class="qty-input" type="number" step="0.1" value="' + c.qty + '" data-qty-input="' + c.id + '" /><button type="button" class="qty-btn" data-qty-id="' + c.id + '" data-qty-val="' + (c.qty + stepVal) + '">+</button></div></div>';
       }).join("");
       document.getElementById("cartTotal").innerText = formatRp(total);
     }
 
     function processCheckout() {
       if (cart.length === 0) return alert("Pilih layanan laundry atau menu kafe terlebih dahulu!");
-      const total = cart.reduce((sum, c) => sum + Math.round(c.price * c.qty), 0);
+      const total = cart.reduce(function(sum, c) { return sum + Math.round(c.price * c.qty); }, 0);
       const payMethod = document.getElementById("payMethod").value;
       const cashInput = parseInt(document.getElementById("cashPaid").value, 10);
       const paid = (!isNaN(cashInput) && cashInput > 0) ? cashInput : total;
       const change = Math.max(0, paid - total);
 
-      const hasLaundry = cart.some(c => c.cat === "LAUNDRY");
+      const hasLaundry = cart.some(function(c) { return c.cat === "LAUNDRY"; });
       const order = {
         id: "TRX-" + Date.now().toString().slice(-6),
         date: new Date().toLocaleString("id-ID"),
         customer: document.getElementById("custName").value.trim() || "Pelanggan Umum",
         phone: document.getElementById("custPhone").value.trim(),
-        payMethod,
+        payMethod: payMethod,
         est: document.getElementById("laundryEst").value,
         items: JSON.parse(JSON.stringify(cart)),
-        total,
-        paid,
-        change,
+        total: total,
+        paid: paid,
+        change: change,
         status: hasLaundry ? "PROSES" : "SELESAI"
       };
 
@@ -846,7 +861,7 @@
     }
 
     function openNotaById(id) {
-      const found = orders.find(o => o.id === id);
+      const found = orders.find(function(o) { return o.id === id; });
       if (found) openNotaScreen(found);
     }
 
@@ -863,7 +878,7 @@
         '<strong>Pelanggan/Meja:</strong> ' + order.customer + '<br/>' +
         '<strong>Estimasi/Tipe:</strong> ' + order.est + ' | <strong>Bayar:</strong> ' + order.payMethod;
 
-      document.getElementById("notaItemsTable").innerHTML = order.items.map(i => {
+      document.getElementById("notaItemsTable").innerHTML = order.items.map(function(i) {
         return '<tr><td><strong>' + i.name + '</strong><br/><span style="font-size:11px;color:#64748b;">' + i.qty + ' ' + i.unit + ' x ' + formatRp(i.price) + '</span></td><td style="text-align:right;font-weight:700;">' + formatRp(Math.round(i.qty * i.price)) + '</td></tr>';
       }).join("");
 
@@ -900,7 +915,9 @@
 
     function sendNotaWA() {
       if (!activeNota) return;
-      const lines = activeNota.items.map(i => "- " + i.name + " (" + i.qty + " " + i.unit + "): " + formatRp(Math.round(i.qty * i.price))).join("\n");
+      const lines = activeNota.items.map(function(i) {
+        return "- " + i.name + " (" + i.qty + " " + i.unit + "): " + formatRp(Math.round(i.qty * i.price));
+      }).join("\n");
       const msg = "*NOTA DIGITAL - " + settings.title + "*\nNo: " + activeNota.id + "\nTanggal: " + activeNota.date + "\nPelanggan: " + activeNota.customer + "\nEstimasi: " + activeNota.est + "\n\n*Rincian:*\n" + lines + "\n\n*TOTAL: " + formatRp(activeNota.total) + "*\nMetode: " + activeNota.payMethod + "\nStatus: " + activeNota.status + "\n\n" + settings.footer;
       let phone = (activeNota.phone || "").replace(/[^0-9]/g, "");
       if (phone.startsWith("0")) phone = "62" + phone.slice(1);
@@ -910,19 +927,20 @@
 
     function renderOrders() {
       let totalRev = 0;
-      orders.forEach(o => totalRev += o.total);
+      orders.forEach(function(o) { totalRev += o.total; });
       document.getElementById("statCount").innerText = orders.length;
       document.getElementById("statRevenue").innerText = formatRp(totalRev);
 
       document.getElementById("orderHistoryList").innerHTML = orders.length === 0
         ? '<p style="color:var(--muted);text-align:center;">Belum ada riwayat transaksi.</p>'
-        : orders.map((o, idx) => {
-            const doneBtn = o.status !== 'SELESAI' ? '<button type="button" class="btn btn-success" style="padding:7px;font-size:12px;margin:0;" onclick="markDone(' + idx + ')">Tandai Selesai</button>' : '';
-            return '<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong>' + o.id + ' - ' + o.customer + '</strong><span class="status-pill ' + (o.status === 'SELESAI' ? 'st-selesai' : 'st-proses') + '">' + o.status + '</span></div><div style="font-size:12px;color:var(--muted);margin-bottom:6px;">' + o.date + ' - ' + o.payMethod + ' - ' + o.est + '</div><div style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;">' + formatRp(o.total) + '</div><div style="display:flex;gap:8px;"><button type="button" class="btn btn-outline" style="padding:7px;font-size:12px;margin:0;" onclick="openNotaById(\'' + o.id + '\')">Buka Nota / QRIS</button>' + doneBtn + '</div></div>';
+        : orders.map(function(o, idx) {
+            const doneBtn = o.status !== 'SELESAI' ? '<button type="button" class="btn btn-success" style="padding:7px;font-size:12px;margin:0;" data-done-idx="' + idx + '">Tandai Selesai</button>' : '';
+            return '<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong>' + o.id + ' - ' + o.customer + '</strong><span class="status-pill ' + (o.status === 'SELESAI' ? 'st-selesai' : 'st-proses') + '">' + o.status + '</span></div><div style="font-size:12px;color:var(--muted);margin-bottom:6px;">' + o.date + ' - ' + o.payMethod + ' - ' + o.est + '</div><div style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;">' + formatRp(o.total) + '</div><div style="display:flex;gap:8px;"><button type="button" class="btn btn-outline" style="padding:7px;font-size:12px;margin:0;" data-nota-id="' + o.id + '">Buka Nota / QRIS</button>' + doneBtn + '</div></div>';
           }).join("");
     }
 
     function markDone(idx) {
+      if (!orders[idx]) return;
       orders[idx].status = "SELESAI";
       localStorage.setItem("lk_orders", JSON.stringify(orders));
       renderOrders();
@@ -934,7 +952,7 @@
       const price = parseInt(document.getElementById("newPrice").value, 10);
       const unit = document.getElementById("newUnit").value;
       if (!name || isNaN(price)) return alert("Lengkapi nama dan harga!");
-      products.push({ id: Date.now(), cat, name, price, unit });
+      products.push({ id: Date.now(), cat: cat, name: name, price: price, unit: unit });
       localStorage.setItem("lk_products", JSON.stringify(products));
       document.getElementById("newName").value = "";
       document.getElementById("newPrice").value = "";
@@ -943,17 +961,79 @@
     }
 
     function deleteProduct(id) {
-      products = products.filter(p => p.id !== id);
+      products = products.filter(function(p) { return p.id !== id; });
       localStorage.setItem("lk_products", JSON.stringify(products));
       renderCatalog();
       renderManageProducts();
     }
 
     function renderManageProducts() {
-      document.getElementById("manageProductList").innerHTML = products.map(p => {
-        return '<div class="cart-row"><div><span class="badge ' + (p.cat === 'CAFE' ? 'cafe' : 'laundry') + '">' + p.cat + '</span><strong>' + p.name + '</strong><div style="font-size:12px;color:var(--muted);">' + formatRp(p.price) + ' / ' + p.unit + '</div></div><button type="button" class="btn btn-danger" style="width:auto;padding:6px 10px;font-size:12px;margin:0;" onclick="deleteProduct(' + p.id + ')">Hapus</button></div>';
+      document.getElementById("manageProductList").innerHTML = products.map(function(p) {
+        return '<div class="cart-row"><div><span class="badge ' + (p.cat === 'CAFE' ? 'cafe' : 'laundry') + '">' + p.cat + '</span><strong>' + p.name + '</strong><div style="font-size:12px;color:var(--muted);">' + formatRp(p.price) + ' / ' + p.unit + '</div></div><button type="button" class="btn btn-danger" style="width:auto;padding:6px 10px;font-size:12px;margin:0;" data-del-id="' + p.id + '">Hapus</button></div>';
       }).join("");
     }
+
+    // Bind static events cleanly via addEventListener
+    document.getElementById("btnTopBt").addEventListener("click", function() { switchTab("settings"); });
+    document.getElementById("btnTopSet").addEventListener("click", function() { switchTab("settings"); });
+
+    document.getElementById("mainTabs").addEventListener("click", function(e) {
+      const tab = e.target.closest(".tab");
+      if (tab && tab.dataset.tab) switchTab(tab.dataset.tab);
+    });
+
+    document.getElementById("btnFilterAll").addEventListener("click", function() { setFilter("ALL"); });
+    document.getElementById("btnFilterLaundry").addEventListener("click", function() { setFilter("LAUNDRY"); });
+    document.getElementById("btnFilterCafe").addEventListener("click", function() { setFilter("CAFE"); });
+    document.getElementById("searchItem").addEventListener("input", renderCatalog);
+
+    document.getElementById("catalogGrid").addEventListener("click", function(e) {
+      const card = e.target.closest("[data-add-id]");
+      if (card) addToCart(Number(card.dataset.addId));
+    });
+
+    document.getElementById("btnClearCart").addEventListener("click", clearCart);
+
+    document.getElementById("cartList").addEventListener("click", function(e) {
+      const btn = e.target.closest("[data-qty-id]");
+      if (btn) updateQty(Number(btn.dataset.qtyId), parseFloat(btn.dataset.qtyVal));
+    });
+    document.getElementById("cartList").addEventListener("change", function(e) {
+      if (e.target.dataset && e.target.dataset.qtyInput) {
+        updateQty(Number(e.target.dataset.qtyInput), e.target.value);
+      }
+    });
+
+    document.getElementById("btnCheckout").addEventListener("click", processCheckout);
+
+    document.getElementById("orderHistoryList").addEventListener("click", function(e) {
+      const notaBtn = e.target.closest("[data-nota-id]");
+      if (notaBtn) openNotaById(notaBtn.dataset.notaId);
+      const doneBtn = e.target.closest("[data-done-idx]");
+      if (doneBtn) markDone(Number(doneBtn.dataset.doneIdx));
+    });
+
+    document.getElementById("btnAddProduct").addEventListener("click", addProduct);
+    document.getElementById("manageProductList").addEventListener("click", function(e) {
+      const delBtn = e.target.closest("[data-del-id]");
+      if (delBtn) deleteProduct(Number(delBtn.dataset.delId));
+    });
+
+    document.getElementById("btnScanBt").addEventListener("click", scanBluetoothPrinters);
+    document.getElementById("btnTestBt").addEventListener("click", testBluetoothPrint);
+    document.getElementById("btDeviceList").addEventListener("click", function(e) {
+      const connBtn = e.target.closest("[data-bt-idx]");
+      if (connBtn) connectPrinter(Number(connBtn.dataset.btIdx));
+    });
+
+    document.getElementById("setQrisFile").addEventListener("change", handleQrisUpload);
+    document.getElementById("btnSaveSettings").addEventListener("click", saveSettings);
+
+    document.getElementById("btnNotaBtPrint").addEventListener("click", printBluetoothReceipt);
+    document.getElementById("btnNotaQris").addEventListener("click", toggleQrisOnNota);
+    document.getElementById("btnNotaWa").addEventListener("click", sendNotaWA);
+    document.getElementById("btnNotaClose").addEventListener("click", closeNotaScreen);
+    document.getElementById("btnNotaSysPrint").addEventListener("click", function() { window.print(); });
 
     applySettings();
     renderCatalog();
