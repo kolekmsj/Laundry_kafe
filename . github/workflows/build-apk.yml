@@ -26,29 +26,30 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Add Android platform
+      - name: Fresh Android platform
         run: |
+          rm -rf android
           npx cap add android
           npx cap sync android
 
       - name: Configure Bluetooth Permissions in AndroidManifest.xml
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           path = "android/app/src/main/AndroidManifest.xml"
           with open(path, "r", encoding="utf-8") as f:
               xml = f.read()
-          perms = """
+          perms = '''
               <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
               <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
               <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
               <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
               <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
-          """
+          '''
           if "BLUETOOTH_CONNECT" not in xml:
               xml = xml.replace("<application", perms + "\n    <application", 1)
           with open(path, "w", encoding="utf-8") as f:
               f.write(xml)
-          '
+          EOF
 
       - name: Apply Custom Laundry & Cafe Icon and App Name
         run: |
@@ -58,16 +59,16 @@ jobs:
             cp resources/icon.png "$dir/ic_launcher_round.png"
             cp resources/icon.png "$dir/ic_launcher_foreground.png"
           done
-          python3 -c '
+          python3 - << 'EOF'
           import re
           path = "android/app/src/main/res/values/strings.xml"
           with open(path, "r", encoding="utf-8") as f:
               xml = f.read()
-          xml = re.sub(r"<string name=\"app_name\">.*?</string>", "<string name=\"app_name\">POS Laundry &amp; Kafe</string>", xml)
-          xml = re.sub(r"<string name=\"title_activity_main\">.*?</string>", "<string name=\"title_activity_main\">POS Laundry &amp; Kafe</string>", xml)
+          xml = re.sub(r'<string name="app_name">.*?</string>', '<string name="app_name">POS Laundry &amp; Kafe</string>', xml)
+          xml = re.sub(r'<string name="title_activity_main">.*?</string>', '<string name="title_activity_main">POS Laundry &amp; Kafe</string>', xml)
           with open(path, "w", encoding="utf-8") as f:
               f.write(xml)
-          '
+          EOF
 
       - name: Build Debug APK
         run: |
