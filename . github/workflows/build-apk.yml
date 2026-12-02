@@ -27,13 +27,58 @@ jobs:
         run: npm install
 
       - name: Add Android platform
-        run: | npx cap add android npx cap sync android 
-      - name: Apply Custom Laundry & Cafe Icon
-        run: | for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do mkdir -p android/app/src/main/res/$dir cp resources/icon.png android/app/src/main/res/$dir/ic_launcher.png cp resources/icon.png android/app/src/main/res/$dir/ic_launcher_round.png done 
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Configure Bluetooth Permissions in AndroidManifest.xml
+        run: |
+          python3 -c '
+          path = "android/app/src/main/AndroidManifest.xml"
+          with open(path, "r", encoding="utf-8") as f:
+              xml = f.read()
+          perms = """
+              <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+              <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+              <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+              <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
+          """
+          if "BLUETOOTH_CONNECT" not in xml:
+              xml = xml.replace("<application", perms + "\n    <application", 1)
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(xml)
+          '
+
+      - name: Apply Custom Laundry & Cafe Icon and App Name
+        run: |
+          for dir in android/app/src/main/res/mipmap-*; do
+            [ -d "$dir" ] || continue
+            cp resources/icon.png "$dir/ic_launcher.png"
+            cp resources/icon.png "$dir/ic_launcher_round.png"
+            cp resources/icon.png "$dir/ic_launcher_foreground.png"
+          done
+          python3 -c '
+          import re
+          path = "android/app/src/main/res/values/strings.xml"
+          with open(path, "r", encoding="utf-8") as f:
+              xml = f.read()
+          xml = re.sub(r"<string name=\"app_name\">.*?</string>", "<string name=\"app_name\">POS Laundry &amp; Kafe</string>", xml)
+          xml = re.sub(r"<string name=\"title_activity_main\">.*?</string>", "<string name=\"title_activity_main\">POS Laundry &amp; Kafe</string>", xml)
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(xml)
+          '
+
       - name: Build Debug APK
-        run: | cd android chmod +x gradlew ./gradlew assembleDebug 
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew clean assembleDebug
+          cd ..
+          cp android/app/build/outputs/apk/debug/app-debug.apk POS-Laundry-Kafe.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: POS-Laundry-Kafe-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: POS-Laundry-Kafe.apk
